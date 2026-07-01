@@ -1,495 +1,117 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Malmö Burlöv Golfklubb — Appkoncept · Årets Golfklubb 2026</title>
-<style>
-  :root{
-    --green-900:#0d2b1d;
-    --green-800:#12402a;
-    --green-700:#1a5638;
-    --green-600:#237049;
-    --green-400:#4c9a6f;
-    --cream:#f6f1e4;
-    --cream-2:#efe7d3;
-    --paper:#fbf8f0;
-    --gold:#c9a54c;
-    --gold-dark:#a9853a;
-    --gold-soft:#e7d3a1;
-    --ink:#1c2620;
-    --muted:#5c6a60;
-    --line:rgba(13,43,29,.12);
-    --shadow:0 18px 50px -22px rgba(13,43,29,.45);
-    --shadow-lg:0 30px 70px -28px rgba(13,43,29,.55);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:"Georgia","Times New Roman",serif;
-    color:var(--ink);
-    background:var(--paper);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  <title>Malmö Burlöv GK — Appkoncept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#0f3d24; --green-2:#14432a; --cream:#f7f4ec; --gold:#c9a24b;
+      --ink:#1c2a22; --muted:#5c6b60; --line:#e5e0d3;
+      --serif:'Fraunces',Georgia,serif; --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:var(--sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;line-height:1.55}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+    a{color:inherit}
 
-  /* ---------- HERO ---------- */
-  .hero{
-    position:relative;
-    background:
-      radial-gradient(1200px 600px at 78% -10%,rgba(201,165,76,.22),transparent 60%),
-      radial-gradient(900px 500px at 12% 110%,rgba(76,154,111,.28),transparent 62%),
-      linear-gradient(160deg,var(--green-900),var(--green-800) 55%,var(--green-700));
-    color:var(--cream);
-    overflow:hidden;
-  }
-  .hero::after{
-    content:"";position:absolute;inset:0;
-    background-image:
-      repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 26px);
-    pointer-events:none;
-  }
-  .hero-inner{position:relative;padding:76px 0 88px;z-index:2}
-  .eyebrow{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    display:inline-flex;align-items:center;gap:10px;
-    letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:600;
-    color:var(--gold-soft);
-    padding:9px 16px;border-radius:100px;
-    border:1px solid rgba(201,165,76,.4);
-    background:rgba(201,165,76,.08);
-  }
-  .award{
-    margin-top:26px;
-    display:inline-flex;align-items:center;gap:14px;
-    padding:12px 20px;border-radius:14px;
-    background:linear-gradient(180deg,rgba(201,165,76,.18),rgba(201,165,76,.06));
-    border:1px solid rgba(201,165,76,.45);
-    box-shadow:0 0 0 1px rgba(255,255,255,.04) inset;
-  }
-  .award .trophy{font-size:30px;line-height:1}
-  .award .txt{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .award .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);font-weight:600}
-  .award .v{font-size:15px;color:var(--cream);font-weight:600}
-  .award .s{font-size:12px;color:rgba(246,241,228,.72)}
-  h1{
-    margin-top:30px;
-    font-size:clamp(38px,6vw,68px);
-    line-height:1.03;letter-spacing:-.02em;font-weight:400;
-    max-width:14ch;
-  }
-  h1 em{color:var(--gold-soft);font-style:italic}
-  .lede{
-    margin-top:24px;max-width:60ch;
-    font-size:clamp(17px,2vw,20px);
-    color:rgba(246,241,228,.86);
-  }
-  .lede strong{color:var(--cream);font-weight:700}
+    /* hero */
+    .hero{background:radial-gradient(120% 140% at 80% -10%,#1c5836 0%,var(--green) 55%,#0b2e1b 100%);color:#f4f1e8;padding:64px 0 72px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;background:radial-gradient(60% 100% at 50% 0,rgba(201,162,75,.18),transparent 70%)}
+    .badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#1a1206;background:linear-gradient(180deg,#e7c976,var(--gold));padding:7px 14px;border-radius:999px}
+    .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5vw,50px);line-height:1.08;margin:20px 0 14px;max-width:16ch}
+    .hero .lead{font-size:clamp(16px,2.1vw,19px);color:#d9e4dc;max-width:60ch;margin:0}
+    .hero .sub{margin-top:22px;font-size:14px;color:#a9bcae}
 
-  .strat{
-    margin-top:44px;
-    display:grid;gap:16px;
-    grid-template-columns:repeat(3,1fr);
-  }
-  .strat-card{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    background:rgba(255,255,255,.05);
-    border:1px solid rgba(255,255,255,.12);
-    border-radius:16px;padding:20px 20px 22px;
-    backdrop-filter:blur(4px);
-  }
-  .strat-card .num{
-    font-family:Georgia,serif;font-style:italic;
-    color:var(--gold-soft);font-size:15px;
-  }
-  .strat-card h3{font-size:17px;margin-top:6px;color:var(--cream)}
-  .strat-card p{font-size:13.5px;color:rgba(246,241,228,.74);margin-top:8px;line-height:1.55}
-  .strat-card a{
-    display:inline-block;margin-top:14px;font-size:12.5px;font-weight:600;
-    color:var(--gold-soft);text-decoration:none;letter-spacing:.02em;
-  }
-  .strat-card a:hover{color:#fff}
+    /* cards */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:-42px auto 8px;position:relative;z-index:2}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -24px rgba(15,61,36,.45);transition:transform .18s ease,box-shadow .18s ease}
+    .card:hover{transform:translateY(-4px);box-shadow:0 26px 54px -26px rgba(15,61,36,.55)}
+    .shot{display:block;background:linear-gradient(160deg,#eef2ec,#e3e9e2);height:250px;overflow:hidden;border-bottom:1px solid var(--line)}
+    .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+    .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+    .kicker{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+    .card h2{font-family:var(--serif);font-weight:600;font-size:23px;margin:8px 0 4px;color:var(--green-2)}
+    .card .tag{font-style:italic;color:var(--muted);margin:0 0 12px;font-size:15px}
+    .card p.desc{margin:0 0 20px;font-size:14.5px;color:var(--ink)}
+    .btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:#fff;background:var(--green);padding:11px 18px;border-radius:10px;text-decoration:none;transition:background .15s}
+    .btn:hover{background:#15542f}
 
-  /* ---------- CONCEPT SECTIONS ---------- */
-  .concepts{padding:72px 0 40px}
-  .concept{margin-bottom:74px}
-  .concept-head{
-    display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px 28px;
-    padding-bottom:22px;margin-bottom:34px;
-    border-bottom:2px solid var(--line);
-  }
-  .concept-index{
-    font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    color:var(--gold-dark);
-  }
-  .pos-pill{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    display:inline-block;font-size:12px;font-weight:600;letter-spacing:.03em;
-    color:var(--green-700);background:var(--cream-2);
-    border:1px solid var(--line);border-radius:100px;padding:6px 14px;
-  }
-  .concept-head h2{
-    font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.01em;
-    font-weight:400;color:var(--green-900);flex:1 1 320px;
-  }
-  .concept-tag{
-    font-style:italic;color:var(--green-600);font-size:clamp(16px,2vw,19px);
-    flex:1 1 100%;margin-top:-6px;
-  }
-  .concept-why{
-    flex:1 1 100%;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    font-size:15px;color:var(--muted);max-width:78ch;line-height:1.6;
-  }
-  .concept-why b{color:var(--ink);font-weight:600}
+    .note{max-width:1120px;margin:26px auto 0;padding:0 24px}
+    .note p{color:var(--muted);font-size:14px;max-width:70ch}
 
-  .cards{
-    display:grid;gap:22px;
-    grid-template-columns:repeat(3,1fr);
-  }
+    footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 44px}
+    footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
 
-  .card{
-    position:relative;display:flex;flex-direction:column;
-    background:#fff;border:1px solid var(--line);border-radius:20px;
-    padding:26px 24px 24px;box-shadow:var(--shadow);
-    transition:transform .22s ease,box-shadow .22s ease;
-  }
-  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
-
-  .card.champion{
-    border:1px solid var(--gold);
-    background:linear-gradient(180deg,#fffdf5,#fff);
-    box-shadow:0 26px 60px -26px rgba(169,133,58,.55),0 0 0 1px rgba(201,165,76,.25);
-  }
-  .card.champion::before{
-    content:"";position:absolute;inset:0;border-radius:20px;padding:1px;
-    background:linear-gradient(140deg,var(--gold),transparent 45%,var(--gold-soft));
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-    -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
-  }
-
-  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-  .var-name{
-    font-size:21px;color:var(--green-900);letter-spacing:-.01em;line-height:1.15;
-  }
-  .var-kicker{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;
-    color:var(--muted);margin-bottom:5px;
-  }
-
-  .score{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    flex-shrink:0;text-align:center;
-    min-width:60px;padding:9px 10px 8px;border-radius:14px;
-    background:var(--cream-2);border:1px solid var(--line);
-  }
-  .score .n{display:block;font-size:22px;font-weight:800;color:var(--green-700);line-height:1}
-  .score .l{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px;font-weight:600}
-  .card.champion .score{
-    background:linear-gradient(180deg,var(--gold),var(--gold-dark));
-    border-color:var(--gold-dark);
-  }
-  .card.champion .score .n{color:#fff}
-  .card.champion .score .l{color:rgba(255,255,255,.85)}
-
-  .champ-badge{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
-    margin-top:16px;
-    font-size:11.5px;font-weight:700;letter-spacing:.04em;
-    color:#5b4413;
-    background:linear-gradient(180deg,var(--gold-soft),#f2e2b6);
-    border:1px solid var(--gold-dark);
-    border-radius:100px;padding:6px 13px 6px 10px;
-    box-shadow:0 4px 12px -6px rgba(169,133,58,.7);
-  }
-
-  .verdict{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    margin-top:16px;font-size:13.5px;line-height:1.55;color:var(--muted);
-    flex:1;
-  }
-  .verdict::before{
-    content:"Domarens omdöme";
-    display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--gold-dark);font-weight:700;margin-bottom:6px;
-  }
-
-  .cta{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    margin-top:22px;width:100%;
-    padding:13px 18px;border-radius:12px;
-    font-size:14.5px;font-weight:600;text-decoration:none;letter-spacing:.01em;
-    color:var(--cream);
-    background:linear-gradient(180deg,var(--green-700),var(--green-800));
-    border:1px solid var(--green-900);
-    transition:filter .18s ease,transform .18s ease;
-  }
-  .cta:hover{filter:brightness(1.12);transform:translateY(-1px)}
-  .cta .arrow{transition:transform .18s ease}
-  .cta:hover .arrow{transform:translateX(3px)}
-  .card.champion .cta{
-    color:#3a2c08;
-    background:linear-gradient(180deg,var(--gold),var(--gold-dark));
-    border-color:var(--gold-dark);
-  }
-
-  /* ---------- FOOTER ---------- */
-  .foot{
-    background:var(--green-900);color:rgba(246,241,228,.8);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    padding:46px 0;margin-top:30px;
-    text-align:center;font-size:13.5px;line-height:1.7;
-  }
-  .foot strong{color:var(--cream)}
-  .foot .div{color:var(--gold-soft);margin:0 8px}
-
-  @media(max-width:880px){
-    .strat,.cards{grid-template-columns:1fr}
-    .hero-inner{padding:56px 0 64px}
-  }
-  @media(max-width:560px){
-    .concept-head h2{flex-basis:100%}
-  }
-</style>
+    @media(max-width:860px){
+      .cards{grid-template-columns:1fr;margin-top:-28px}
+      .shot{height:280px}
+    }
+  </style>
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap hero-inner">
-    <span class="eyebrow">Malmö Burlöv Golfklubb · Appkoncept</span>
-
-    <div class="award">
-      <span class="trophy">🏆</span>
-      <span class="txt">
-        <span class="k">Årets Golfklubb 2026</span>
-        <span class="v">Malmö Burlöv Golfklubb</span>
-        <span class="s">Utsedd av Föreningen Golfjournalisterna</span>
-      </span>
+  <header class="hero">
+    <div class="wrap">
+      <span class="badge">✦ Årets Golfklubb 2026</span>
+      <h1>En egen klubbapp för Malmö Burlöv</h1>
+      <p class="lead">Ett konceptutkast i tre strategiska riktningar — från en ren varumärkesupplevelse till en samlad plattform för hela klubben. Idén är enkel: er digitala upplevelse borde kännas lika proffsig som allt annat ni gör.</p>
+      <div class="sub">Välj nivån som passar er — det roliga börjar när vi bygger det runt era medlemmar.</div>
     </div>
+  </header>
 
-    <h1>En app lika <em>professionell</em> som klubben bakom den.</h1>
+  <main>
+    <section class="wrap cards">
 
-    <p class="lede">
-      Malmö Burlöv är <strong>Årets Golfklubb 2026</strong>. Den digitala upplevelsen
-      bör möta samma nivå. Här utforskar vi hur en egen, varumärkesbärande app kan
-      låta klubben framstå precis så genomarbetad som den faktiskt är — undersökt
-      längs <strong>tre strategiska riktningar</strong> och tre designspråk vardera.
-      Nio färdiga mockuppar, alla bedömda av en oberoende domare.
-    </p>
-
-    <div class="strat">
-      <div class="strat-card">
-        <span class="num">Riktning I</span>
-        <h3>Komplement</h3>
-        <p>En lätt följeslagare till SportAdmin — allt medlemmen behöver inför rundan, utan att ersätta befintliga system.</p>
-        <a href="#komplement">Se koncept ↓</a>
-      </div>
-      <div class="strat-card">
-        <span class="num">Riktning II</span>
-        <h3>Ersättning</h3>
-        <p>En allt-i-ett-plattform som samlar hela klubben i en app — bokning, medlemskap, resultat och gemenskap.</p>
-        <a href="#ersattning">Se koncept ↓</a>
-      </div>
-      <div class="strat-card">
-        <span class="num">Riktning III</span>
-        <h3>Fristående</h3>
-        <p>Ett renodlat varumärkesgrepp — golf helt enkelt, i medlemmens ficka, med Burlövs identitet i centrum.</p>
-        <a href="#fristaende">Se koncept ↓</a>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main class="wrap concepts">
-
-  <!-- ===================== KOMPLEMENT ===================== -->
-  <section class="concept" id="komplement">
-    <div class="concept-head">
-      <span class="concept-index">Riktning I · Komplement</span>
-      <span class="pos-pill">Komplement till SportAdmin</span>
-      <h2>Burlöv Nu</h2>
-      <p class="concept-tag">"Allt inför rundan — helt enkelt."</p>
-      <p class="concept-why">
-        Den lägsta tröskeln och den snabbaste vägen till lansering. <b>Burlöv Nu</b>
-        lägger sig som ett elegant lager ovanpå SportAdmin och samlar allt en medlem
-        behöver just inför rundan — väder, tee-tider, banstatus och dagens tävling —
-        utan att röra klubbens befintliga administration. <b>Varför det spelar roll:</b>
-        maximal upplevd kvalitet till minimal driftrisk, och full kontroll över klubbens
-        eget varumärke i mötet med medlemmen.
-      </p>
-    </div>
-
-    <div class="cards">
-      <article class="card champion">
-        <div class="card-top">
-          <div>
-            <div class="var-kicker">Designspråk</div>
-            <div class="var-name">Fairway Minimal</div>
-          </div>
-          <div class="score"><span class="n">9.7</span><span class="l">Poäng</span></div>
+      <article class="card">
+        <a class="shot" href="mockups/agnostic-bold.html"><img src="img/hero-agnostic-bold.png" alt="Årets Klubb — förhandsvisning"></a>
+        <div class="body">
+          <div class="kicker">Varumärkesupplevelse</div>
+          <h2>Årets Klubb</h2>
+          <p class="tag">”Golf helt enkelt — i din ficka.”</p>
+          <p class="desc">En vacker, klubbprofilerad app som får medlemskapet att kännas personligt och premium — värdigt en klubb som just utsetts till Årets Golfklubb.</p>
+          <a class="btn" href="mockups/agnostic-bold.html">Öppna koncept →</a>
         </div>
-        <span class="champ-badge">🏆 Kategorivinnare</span>
-        <p class="verdict">Board-ready Fairway Minimal-mockup — autentiskt Burlöv-innehåll, vattentät kontinuitet mellan skärmar, ingen defekt en medlem eller styrelse skulle märka.</p>
-        <a class="cta" href="mockups/complement-minimal.html">Öppna mockup <span class="arrow">→</span></a>
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <div>
-            <div class="var-kicker">Designspråk</div>
-            <div class="var-name">Clubhouse Classic</div>
-          </div>
-          <div class="score"><span class="n">9.3</span><span class="l">Poäng</span></div>
+        <a class="shot" href="mockups/complement-minimal.html"><img src="img/hero-complement-minimal.png" alt="Burlöv Nu — förhandsvisning"></a>
+        <div class="body">
+          <div class="kicker">Smart komplement</div>
+          <h2>Burlöv Nu</h2>
+          <p class="tag">”Allt inför rundan — helt enkelt.”</p>
+          <p class="desc">Samlar det som saknas idag — banstatus, dagens slinga, incheckning och ett eget nyhetsflöde — utan att röra det ni redan använder.</p>
+          <a class="btn" href="mockups/complement-minimal.html">Öppna koncept →</a>
         </div>
-        <p class="verdict">Ship-quality, sammanhållen och autentiskt Burlöv — men veckodagsställningen är faktafel: 1 juli 2026 är en onsdag, inte "Tisdag/Tis", och felet kaskaderar in i Onsdagsgolfens datering.</p>
-        <a class="cta" href="mockups/complement-classic.html">Öppna mockup <span class="arrow">→</span></a>
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <div>
-            <div class="var-kicker">Designspråk</div>
-            <div class="var-name">Birdie Bold</div>
-          </div>
-          <div class="score"><span class="n">9.5</span><span class="l">Poäng</span></div>
+        <a class="shot" href="mockups/replace-minimal.html"><img src="img/hero-replace-minimal.png" alt="Min Klubb — förhandsvisning"></a>
+        <div class="body">
+          <div class="kicker">Samlad plattform</div>
+          <h2>Min Klubb</h2>
+          <p class="tag">”Hela klubben i en app.”</p>
+          <p class="desc">Hela klubben på ett ställe med ett enda Golf-ID-login — nyheter, tävlingar, junior och kalender, samlat och klubbprofilerat.</p>
+          <a class="btn" href="mockups/replace-minimal.html">Öppna koncept →</a>
         </div>
-        <p class="verdict">Board-ready, sammanhållen och autentiskt lokalt Malmö Burlöv-innehåll — en genuin petitess: klippkortets pips läses baklänges mot sin etikett.</p>
-        <a class="cta" href="mockups/complement-bold.html">Öppna mockup <span class="arrow">→</span></a>
       </article>
+
+    </section>
+
+    <div class="note">
+      <p>Skärmarna är utkast — realistiska men inte färdiga. Tanken är att visa känslan och riktningen, inte att låsa funktioner. Allt är på svenska och byggt kring klubbens egen vardag.</p>
     </div>
-  </section>
+  </main>
 
-  <!-- ===================== ERSÄTTNING ===================== -->
-  <section class="concept" id="ersattning">
-    <div class="concept-head">
-      <span class="concept-index">Riktning II · Ersättning</span>
-      <span class="pos-pill">Ersättning (allt-i-ett)</span>
-      <h2>Min Klubb — Malmö Burlöv</h2>
-      <p class="concept-tag">"Hela klubben i en app."</p>
-      <p class="concept-why">
-        Den mest ambitiösa riktningen. <b>Min Klubb</b> ersätter det fragmenterade
-        systemlandskapet med en enda medlemsplattform: bokning, medlemskap, live-resultat,
-        klubbnyheter och gemenskap i ett sammanhängande flöde. <b>Varför det spelar roll:</b>
-        en samlad datamodell ger en obruten medlemsresa, starkare klubbanknytning och en
-        digital produkt som äger hela relationen — men kräver också störst investering och
-        migreringsarbete.
-      </p>
+  <footer>
+    <div class="wrap">
+      <span>Konceptutkast · framtaget för Malmö Burlöv Golfklubb</span>
+      <span>Årets Golfklubb 2026</span>
     </div>
-
-    <div class="cards">
-      <article class="card champion">
-        <div class="card-top">
-          <div>
-            <div class="var-kicker">Designspråk</div>
-            <div class="var-name">Fairway Minimal</div>
-          </div>
-          <div class="score"><span class="n">9.7</span><span class="l">Poäng</span></div>
-        </div>
-        <span class="champ-badge">🏆 Kategorivinnare</span>
-        <p class="verdict">Board-ready och felfri Fairway Minimal-mockup med autentiskt Malmö Burlöv-innehåll och stenhård dataintegritet mellan skärmar; varje veckodag, handicap och Golf-ID stämmer.</p>
-        <a class="cta" href="mockups/replace-minimal.html">Öppna mockup <span class="arrow">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <div>
-            <div class="var-kicker">Designspråk</div>
-            <div class="var-name">Clubhouse Classic</div>
-          </div>
-          <div class="score"><span class="n">9.4</span><span class="l">Poäng</span></div>
-        </div>
-        <p class="verdict">Board-ready och autentiskt Malmö Burlöv, med en verklig kontinuitetsmiss mellan skärmar: Eriks utslagsfyra (boll 4) är utspridd över olika bollar på live-leaderboarden.</p>
-        <a class="cta" href="mockups/replace-classic.html">Öppna mockup <span class="arrow">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <div>
-            <div class="var-kicker">Designspråk</div>
-            <div class="var-name">Birdie Bold</div>
-          </div>
-          <div class="score"><span class="n">9.7</span><span class="l">Poäng</span></div>
-        </div>
-        <p class="verdict">Board-ready och felfri: autentiskt Malmö Burlöv-innehåll, ett sammanhållet Birdie Bold-system och korrekt leaderboard-matematik för en äkta tvåtee-start.</p>
-        <a class="cta" href="mockups/replace-bold.html">Öppna mockup <span class="arrow">→</span></a>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===================== FRISTÅENDE ===================== -->
-  <section class="concept" id="fristaende">
-    <div class="concept-head">
-      <span class="concept-index">Riktning III · Fristående</span>
-      <span class="pos-pill">Fristående / branding</span>
-      <h2>Årets Klubb</h2>
-      <p class="concept-tag">"Golf helt enkelt — i din ficka."</p>
-      <p class="concept-why">
-        Det renaste varumärkesgreppet. <b>Årets Klubb</b> fokuserar inte på att ersätta
-        system utan på att bära klubbens identitet — en vacker, fristående upplevelse som
-        firar utmärkelsen och gör golfen enkel i medlemmens ficka. <b>Varför det spelar roll:</b>
-        lägst teknisk komplexitet och högst symbolvärde — perfekt som varumärkesbärare och
-        ansikte utåt, oberoende av vilka system som sköter driften bakom kulisserna.
-      </p>
-    </div>
-
-    <div class="cards">
-      <article class="card">
-        <div class="card-top">
-          <div>
-            <div class="var-kicker">Designspråk</div>
-            <div class="var-name">Fairway Minimal</div>
-          </div>
-          <div class="score"><span class="n">9.6</span><span class="l">Poäng</span></div>
-        </div>
-        <p class="verdict">Board-ready, sammanhållet Fairway Minimal-system med autentiskt Malmö Burlöv-innehåll och konsekvent data mellan skärmar; endast två hårfina äkthets-/IA-petitesser återstår.</p>
-        <a class="cta" href="mockups/agnostic-minimal.html">Öppna mockup <span class="arrow">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <div>
-            <div class="var-kicker">Designspråk</div>
-            <div class="var-name">Clubhouse Classic</div>
-          </div>
-          <div class="score"><span class="n">9.4</span><span class="l">Poäng</span></div>
-        </div>
-        <p class="verdict">Board-ready, autentiskt Malmö Burlöv-innehåll och ett sammanhållet grön/guld-system; en verklig copy-inkonsekvens: positioneringen säger "Fem stramade ytor" och listar fem, medan metaraden säger "6 skärmar" och sex telefoner renderas (gästfunneln är den oräknade sjätte).</p>
-        <a class="cta" href="mockups/agnostic-classic.html">Öppna mockup <span class="arrow">→</span></a>
-      </article>
-
-      <article class="card champion">
-        <div class="card-top">
-          <div>
-            <div class="var-kicker">Designspråk</div>
-            <div class="var-name">Birdie Bold</div>
-          </div>
-          <div class="score"><span class="n">9.7</span><span class="l">Poäng</span></div>
-        </div>
-        <span class="champ-badge">🏆 Kategorivinnare</span>
-        <p class="verdict">Board-ready Birdie Bold-mockup: autentiskt Malmö Burlöv-innehåll, sammanhållet grön/guld/lime-system, realistisk svenska och datakonsekvens mellan skärmar — ingen defekt en medlem eller styrelse skulle märka.</p>
-        <a class="cta" href="mockups/agnostic-bold.html">Öppna mockup <span class="arrow">→</span></a>
-      </article>
-    </div>
-  </section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <strong>Malmö Burlöv Golfklubb</strong> — Årets Golfklubb 2026
-    <span class="div">·</span> Utsedd av Föreningen Golfjournalisterna
-    <br>
-    Nio appmockuppar · tre strategiska riktningar · tre designspråk
-    <span class="div">·</span> Underlag för styrelsen
-  </div>
-</footer>
-
+  </footer>
 </body>
 </html>
