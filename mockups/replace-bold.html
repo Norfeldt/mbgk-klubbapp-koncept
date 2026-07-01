@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Min Klubb — Malmö Burlöv · Birdie Bold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---------------------------------------------------------------
+     SLINGA-SYSTEM (27-hål) — ett coherent färg + hål-schema överallt:
+       Röd  = hål 1–9
+       Vit  = hål 10–18
+       Blå  = hål 19–27
+     18-hålsrunda = 'Röd+Vit (1–18)' (två nior i spel).
+     9-hålsspel = enskild nia, t.ex. 'Vit (10–18)' / 'Blå (19–27)'.
+     Inga fallande intervall (aldrig '19–9') och inga blandade
+     spann över två nior (aldrig '10–27').
+  ---------------------------------------------------------------- */
+  :root{
+    --green-900:#043d24;
+    --green-800:#075a34;
+    --green-700:#0a7a45;
+    --green-600:#0fa15b;
+    --green-500:#14c46f;
+    --lime:#b6ff3d;
+    --lime-600:#9be61f;
+    --gold:#f5c542;
+    --gold-deep:#d9a520;
+    --ink:#0d1912;
+    --ink-2:#33473c;
+    --muted:#6d8177;
+    --line:#e4ece7;
+    --bg-card:#ffffff;
+    --bg-soft:#f2f7f3;
+    --studio:#d9dcd8;
+    --red:#ff5a52;
+    --blue:#3d8bff;
+    --shadow:0 18px 40px -18px rgba(4,61,36,.55);
+    --radius:22px;
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --display:'Sora','Inter',-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+  body{
+    font-family:var(--font);
+    background:
+      radial-gradient(1200px 600px at 20% -5%, #e6efe9 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, #eaf3ec 0%, transparent 55%),
+      var(--studio);
+    color:var(--ink);
+    padding:0 0 60px;
+  }
+
+  /* ---------- Page header ---------- */
+  .page-head{
+    padding:38px 40px 30px;
+    max-width:1500px;
+  }
+  .brand-row{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+  .crest{
+    width:60px;height:60px;border-radius:16px;
+    background:linear-gradient(150deg,var(--green-700),var(--green-900));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);flex-shrink:0;position:relative;
+    border:2px solid var(--gold);
+  }
+  .app-name{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.5px;color:var(--green-900);}
+  .app-name span{color:var(--green-600);}
+  .tagline{font-size:15px;color:var(--ink-2);font-weight:600;margin-top:2px;}
+  .variation-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--ink);color:var(--lime);
+    font-family:var(--display);font-weight:700;font-size:13px;
+    padding:8px 16px;border-radius:100px;margin-top:14px;letter-spacing:.3px;
+  }
+  .variation-pill b{color:#fff;}
+  .positioning{
+    margin-top:16px;max-width:1050px;font-size:14.5px;line-height:1.65;color:var(--ink-2);
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);
+    padding:16px 20px;border-radius:16px;backdrop-filter:blur(4px);
+  }
+  .positioning b{color:var(--green-800);}
+
+  /* ---------- Phone rail ---------- */
+  .rail{
+    display:flex;gap:38px;overflow-x:auto;
+    padding:24px 40px 50px;scroll-snap-type:x proximity;
+    align-items:flex-start;
+  }
+  .rail::-webkit-scrollbar{height:12px;}
+  .rail::-webkit-scrollbar-thumb{background:#b7bdb8;border-radius:20px;border:3px solid var(--studio);}
+  .phone-wrap{scroll-snap-align:center;flex-shrink:0;}
+  .phone{
+    width:390px;height:844px;background:#000;border-radius:52px;
+    padding:12px;box-shadow:0 40px 80px -30px rgba(4,61,36,.7),0 0 0 2px rgba(255,255,255,.08);
+    position:relative;
+  }
+  .screen{
+    width:100%;height:100%;background:var(--bg-soft);border-radius:42px;overflow:hidden;
+    position:relative;display:flex;flex-direction:column;
+  }
+  .caption{
+    text-align:center;margin-top:18px;font-family:var(--display);font-weight:700;
+    color:var(--green-900);font-size:15px;
+  }
+  .caption small{display:block;font-family:var(--font);font-weight:500;color:var(--muted);font-size:12px;margin-top:3px;}
+
+  /* ---------- Status bar / notch ---------- */
+  .statusbar{
+    height:52px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 26px;font-weight:700;font-size:15px;flex-shrink:0;position:relative;z-index:5;
+  }
+  .notch{
+    position:absolute;top:11px;left:50%;transform:translateX(-50%);
+    width:112px;height:34px;background:#000;border-radius:20px;z-index:6;
+  }
+  .sb-right{display:flex;align-items:center;gap:6px;}
+  .sb-right svg{display:block;}
+
+  /* home indicator */
+  .home-ind{
+    position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+    width:134px;height:5px;border-radius:6px;background:rgba(13,25,18,.28);z-index:9;
+  }
+  .home-ind.light{background:rgba(255,255,255,.5);}
+
+  /* content scroll area — bottom padding clears the 82px tab bar + home indicator on every screen */
+  .content{flex:1;overflow-y:auto;padding:6px 18px 104px;}
+  .content::-webkit-scrollbar{width:0;}
+
+  /* Birdie Bold signature — hairline lime 'energy line' on the ONE dominant hero card per screen */
+  .teetime-card,.startlist,.arrival-hero,.profile-hero{position:relative;}
+  .teetime-card::before,.startlist::before,.arrival-hero::before,.profile-hero::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;z-index:4;
+    background:linear-gradient(90deg,var(--lime),var(--lime-600));
+    border-radius:var(--radius) var(--radius) 0 0;
+  }
+  /* Screen 3 live-header hero: same lime energy line, placed at the header's lower edge (no status-bar collision) */
+  .app-header.lb-live::after{
+    content:"";position:absolute;bottom:0;left:0;right:0;height:3px;z-index:4;
+    background:linear-gradient(90deg,var(--lime),var(--lime-600));
+  }
+
+  /* dark-header screens invert status bar text */
+  .screen.hdr-dark .statusbar{color:#fff;}
+
+  /* ---------- App header ---------- */
+  .app-header{
+    padding:8px 20px 20px;color:#fff;position:relative;
+    background:linear-gradient(155deg,var(--green-700) 0%,var(--green-900) 90%);
+    border-radius:0 0 30px 30px;
+  }
+  .app-header.plain{border-radius:0;}
+  .hdr-top{display:flex;align-items:center;justify-content:space-between;}
+  .hdr-crest{
+    width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);
+    border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  }
+  .hdr-club{font-family:var(--display);font-weight:700;font-size:14px;line-height:1.1;}
+  .hdr-club small{display:block;font-weight:500;font-size:11px;opacity:.75;letter-spacing:.4px;text-transform:uppercase;}
+  .avatar{
+    width:40px;height:40px;border-radius:50%;
+    background:linear-gradient(140deg,var(--lime),var(--gold));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--green-900);font-size:15px;
+  }
+  .greet{margin-top:20px;}
+  .greet h1{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.6px;line-height:1.1;}
+  .greet p{opacity:.85;font-size:13.5px;margin-top:4px;}
+
+  .screen-title{
+    padding:8px 4px 14px;
+  }
+  .screen-title h2{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.4px;color:var(--green-900);display:flex;align-items:center;gap:9px;}
+  .screen-title h2 svg{flex-shrink:0;}
+  .screen-title p{font-size:12.5px;color:var(--muted);margin-top:2px;}
+
+  /* slim branded sub-header for non-home screens */
+  .sub-header{
+    display:flex;align-items:center;gap:10px;padding:8px 20px 12px;
+    background:#fff;border-bottom:1px solid var(--line);flex-shrink:0;
+  }
+  .sub-header .sh-crest{
+    width:26px;height:26px;border-radius:8px;flex-shrink:0;
+    background:linear-gradient(150deg,var(--green-700),var(--green-900));
+    display:flex;align-items:center;justify-content:center;border:1px solid var(--gold);
+  }
+  .sub-header .sh-name{font-family:var(--display);font-weight:800;font-size:16px;color:var(--green-900);letter-spacing:-.3px;}
+  .sub-header .sh-name small{display:block;font-family:var(--font);font-weight:600;font-size:10.5px;color:var(--muted);letter-spacing:.3px;text-transform:uppercase;margin-top:-1px;}
+
+  /* Årets Golfklubb gold seal */
+  .award-seal{
+    display:inline-flex;align-items:center;gap:7px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+    color:var(--green-900);font-family:var(--display);font-weight:800;font-size:10px;
+    line-height:1.15;padding:6px 11px;border-radius:12px;text-align:left;
+    box-shadow:0 6px 14px -8px rgba(217,165,32,.9);
+  }
+  .award-seal svg{flex-shrink:0;}
+  /* next tee-time module (lighter cousin of arrival hero) */
+  .teetime-card{
+    background:linear-gradient(150deg,#0c6b3d,var(--green-900));color:#fff;
+    border-radius:var(--radius);padding:18px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);margin-bottom:12px;
+  }
+  .teetime-card::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(182,255,61,.24),transparent 70%);}
+  .tt-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.7px;opacity:.82;font-weight:700;position:relative;z-index:2;}
+  .tt-time{font-family:var(--display);font-weight:800;font-size:38px;letter-spacing:-1.5px;line-height:1;margin-top:6px;position:relative;z-index:2;}
+  .tt-sub{font-size:12.5px;opacity:.88;margin-top:6px;position:relative;z-index:2;}
+  .tt-status{display:inline-flex;align-items:center;gap:6px;background:rgba(245,197,66,.18);border:1px solid rgba(245,197,66,.5);color:var(--gold);font-weight:700;font-size:11px;padding:5px 11px;border-radius:20px;margin-top:12px;position:relative;z-index:2;}
+  .tt-rule{font-size:10.5px;opacity:.7;margin-top:12px;position:relative;z-index:2;line-height:1.4;}
+  .teetime-card .btn{margin-top:12px;position:relative;z-index:2;}
+
+  /* Onsdagsgolfen result strip */
+  .result-strip{background:var(--bg-card);border-radius:var(--radius);padding:16px;border:1px solid var(--line);box-shadow:0 8px 22px -14px rgba(4,61,36,.4),inset 0 1px 0 rgba(255,255,255,.6);margin-bottom:14px;}
+  .rs-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .rs-head .rs-t{font-family:var(--display);font-weight:800;font-size:14.5px;color:var(--green-900);display:flex;align-items:center;gap:8px;}
+  .rs-head .rs-when{font-size:11px;font-weight:700;color:var(--gold-deep);background:#fff2d6;padding:3px 9px;border-radius:20px;}
+  .rs-row{display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid var(--line);}
+  .rs-row:first-of-type{border-top:none;}
+  .rs-pos{width:22px;height:22px;border-radius:7px;background:var(--bg-soft);color:var(--green-800);font-family:var(--display);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .rs-pos.gold{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--green-900);}
+  .rs-name{flex:1;font-size:13px;font-weight:700;color:var(--ink);}
+  .rs-pts{font-family:var(--display);font-weight:800;font-size:13px;color:var(--green-700);}
+  .rs-link{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;font-family:var(--display);font-weight:700;font-size:12.5px;color:var(--green-700);}
+
+  /* registered badge (soft green with check) */
+  .badge-registered{background:#e6f7ee;color:var(--green-700);display:inline-flex;gap:5px;align-items:center;}
+
+  /* crisp iOS material highlight on white cards */
+  .card,.result-strip,.weather-strip .wc,.sub-card,.lb-row,.lb-tab,.cal-mini{box-shadow:0 8px 22px -14px rgba(4,61,36,.4),inset 0 1px 0 rgba(255,255,255,.6);}
+
+  /* small gold dot for side-comp rhythm */
+  .gold-dot{width:6px;height:6px;border-radius:50%;background:var(--gold-deep);display:inline-block;flex-shrink:0;}
+  .sub-card .st{display:flex;align-items:center;gap:6px;}
+
+  /* laurel/medal for leaderboard positions */
+  .lb-pos.gold{display:flex;align-items:center;justify-content:center;gap:0;}
+
+  /* ---------- Cards ---------- */
+  .card{
+    background:var(--bg-card);border-radius:var(--radius);padding:16px;
+    box-shadow:0 8px 22px -14px rgba(4,61,36,.4);border:1px solid var(--line);margin-bottom:14px;
+  }
+  .card.tight{padding:14px;}
+  .section-label{
+    font-family:var(--display);font-weight:700;font-size:13px;color:var(--ink-2);
+    text-transform:uppercase;letter-spacing:.6px;margin:18px 4px 10px;display:flex;align-items:center;gap:8px;
+  }
+  .section-label .count{background:var(--lime);color:var(--green-900);font-size:11px;padding:2px 8px;border-radius:20px;}
+
+  /* status card */
+  .status-card{
+    background:linear-gradient(150deg,#0c6b3d,var(--green-900));color:#fff;
+    border-radius:var(--radius);padding:18px;position:relative;overflow:hidden;margin-bottom:16px;
+    box-shadow:var(--shadow);
+  }
+  .status-card::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(182,255,61,.28),transparent 70%);}
+  .status-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;}
+  .status-top .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.7px;opacity:.8;font-weight:700;}
+  .loop-badge{
+    display:inline-flex;align-items:center;gap:7px;background:var(--lime);color:var(--green-900);
+    font-family:var(--display);font-weight:800;font-size:15px;padding:6px 12px;border-radius:12px;margin-top:6px;
+  }
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--green-500);box-shadow:0 0 0 4px rgba(20,196,111,.25);flex-shrink:0;}
+  .dot.amber{background:var(--gold);box-shadow:0 0 0 4px rgba(245,197,66,.25);}
+  .dot.red{background:var(--red);box-shadow:0 0 0 4px rgba(255,90,82,.25);}
+  .open-pill{background:rgba(182,255,61,.18);border:1px solid rgba(182,255,61,.5);color:var(--lime);font-weight:700;font-size:12px;padding:6px 12px;border-radius:20px;display:inline-flex;gap:6px;align-items:center;}
+  .status-meta{display:flex;gap:10px;margin-top:16px;position:relative;z-index:2;}
+  .meta-chip{flex:1;background:rgba(255,255,255,.1);border-radius:14px;padding:10px;text-align:center;}
+  .meta-chip .v{font-family:var(--display);font-weight:800;font-size:17px;}
+  .meta-chip .k{font-size:10.5px;opacity:.8;margin-top:2px;}
+
+  /* feed cards */
+  .feed-card{display:flex;gap:12px;align-items:flex-start;}
+  .feed-thumb{width:56px;height:56px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--display);font-weight:800;}
+  .feed-body{flex:1;min-width:0;}
+  .feed-tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 8px;border-radius:8px;margin-bottom:5px;}
+  .tag-nyhet{background:#e6f7ee;color:var(--green-700);}
+  .tag-tavling{background:#fff2d6;color:var(--gold-deep);}
+  .tag-bana{background:#e5f0ff;color:var(--blue);}
+  .tag-junior{background:#f0e9ff;color:#7b52d9;}
+  .tag-mat{background:#ffe9df;color:#c2571f;}
+  .feed-body h4{font-family:var(--display);font-weight:700;font-size:14.5px;line-height:1.25;color:var(--ink);}
+  .feed-body p{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4;}
+  .feed-meta{font-size:11px;color:var(--muted);margin-top:6px;display:flex;gap:12px;align-items:center;}
+
+  /* buttons */
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    font-family:var(--display);font-weight:700;font-size:14.5px;padding:14px;border-radius:16px;border:none;cursor:pointer;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--green-500),var(--green-700));color:#fff;box-shadow:0 12px 24px -12px rgba(15,161,91,.9);}
+  .btn-lime{background:var(--lime);color:var(--green-900);box-shadow:0 12px 24px -12px rgba(155,230,31,.9);}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--green-900);}
+  .btn-outline{background:#fff;border:1.5px solid var(--line);color:var(--green-800);}
+  .btn-ghost{background:var(--bg-soft);color:var(--ink-2);}
+  .btn-danger{background:#fff0ef;color:var(--red);border:1.5px solid #ffd9d6;}
+  .btn.sm{padding:10px 14px;font-size:13px;width:auto;}
+
+  /* bottom tab bar */
+  .tabbar{
+    position:absolute;bottom:0;left:0;right:0;height:82px;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;z-index:8;
+  }
+  .tab{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:10.5px;font-weight:600;width:70px;}
+  .tab.active{color:var(--green-700);}
+  .tab .tball{width:44px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:12px;}
+  .tab.active .tball{background:var(--lime);}
+  .tab svg{width:22px;height:22px;}
+
+  /* competition list item */
+  .comp-item{display:flex;flex-direction:column;gap:12px;}
+  .comp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .comp-title{font-family:var(--display);font-weight:800;font-size:15.5px;color:var(--green-900);line-height:1.2;}
+  .comp-sub{font-size:12px;color:var(--muted);margin-top:3px;}
+  .badge{font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;}
+  .badge-open{background:#e6f7ee;color:var(--green-700);}
+  .badge-soon{background:#fff2d6;color:var(--gold-deep);}
+  .badge-live{background:#ffe9e8;color:var(--red);display:inline-flex;gap:5px;align-items:center;}
+  .badge-live .lv{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .comp-foot{display:flex;gap:8px;}
+
+  /* start-list card */
+  .startlist{
+    background:linear-gradient(150deg,var(--green-800),var(--green-900));color:#fff;border-radius:var(--radius);
+    padding:16px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .startlist::after{content:"";position:absolute;left:-30px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,66,.25),transparent 70%);}
+  .sl-tag{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);}
+  .sl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;position:relative;z-index:2;}
+  .sl-cell{background:rgba(255,255,255,.09);border-radius:14px;padding:11px 12px;}
+  .sl-cell .k{font-size:10.5px;opacity:.75;text-transform:uppercase;letter-spacing:.5px;}
+  .sl-cell .v{font-family:var(--display);font-weight:800;font-size:18px;margin-top:3px;}
+  .sl-players{margin-top:14px;position:relative;z-index:2;}
+  .sl-players .k{font-size:10.5px;opacity:.75;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
+  .player-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px;}
+  .player-row .pdot{width:26px;height:26px;border-radius:8px;background:rgba(182,255,61,.2);color:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;flex-shrink:0;}
+  .player-row .hcp{margin-left:auto;font-weight:700;opacity:.85;}
+
+  .cutoff-note{display:flex;gap:8px;align-items:flex-start;background:#fff9ec;border:1px solid #f6e4b3;border-radius:14px;padding:11px 12px;font-size:11.5px;color:#8a6d1a;line-height:1.45;}
+
+  /* leaderboard */
+  .lb-tabs{display:flex;gap:8px;margin-bottom:14px;}
+  .lb-tab{flex:1;text-align:center;padding:11px;border-radius:14px;font-family:var(--display);font-weight:700;font-size:13px;background:#fff;border:1px solid var(--line);color:var(--muted);}
+  .lb-tab.active{background:var(--green-800);color:#fff;border-color:var(--green-800);}
+  .lb-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;}
+  .lb-row.me{border:2px solid var(--lime-600);background:#f7ffe9;}
+  .lb-gap{display:flex;align-items:center;justify-content:center;gap:2px;padding:6px 14px;margin:-2px 0 6px;position:relative;color:var(--muted);font-family:var(--display);font-weight:800;font-size:15px;line-height:1;user-select:none;}
+  .lb-gap::before,.lb-gap::after{content:"";flex:1;height:1px;background:var(--line);}
+  .lb-gap>span{opacity:.6;}
+  .lb-pos{width:30px;font-family:var(--display);font-weight:800;font-size:17px;color:var(--green-800);text-align:center;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;height:26px;}
+  .lb-pos.gold{color:var(--gold-deep);}
+  .lb-name{flex:1;min-width:0;}
+  .lb-name b{font-size:14px;font-weight:700;color:var(--ink);display:block;}
+  .lb-name small{font-size:11px;color:var(--muted);}
+  .lb-score{font-family:var(--display);font-weight:800;font-size:17px;color:var(--green-700);}
+  .lb-move{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:6px;}
+  .up{background:#e6f7ee;color:var(--green-700);}
+  .down{background:#ffe9e8;color:var(--red);}
+  .sub-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .sub-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;}
+  .sub-card .st{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--gold-deep);}
+  .sub-card .sn{font-family:var(--display);font-weight:800;font-size:15px;margin-top:6px;color:var(--ink);}
+  .sub-card .sv{font-size:12px;color:var(--muted);margin-top:2px;}
+
+  /* junior */
+  .child-card{display:flex;align-items:center;gap:14px;background:linear-gradient(150deg,#7b52d9,#5a34b0);color:#fff;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);}
+  .child-ava{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:19px;flex-shrink:0;}
+  .child-card h3{font-family:var(--display);font-weight:800;font-size:17px;}
+  .child-card p{font-size:12px;opacity:.9;margin-top:2px;}
+  .grp-pill{display:inline-block;background:rgba(255,255,255,.2);font-weight:700;font-size:11px;padding:4px 10px;border-radius:20px;margin-top:7px;}
+  .sched-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);}
+  .sched-row:last-child{border-bottom:none;}
+  .sched-day{width:46px;height:46px;border-radius:12px;background:var(--bg-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+  .sched-day b{font-family:var(--display);font-weight:800;font-size:16px;color:var(--green-800);line-height:1;}
+  .sched-day small{font-size:9.5px;color:var(--muted);text-transform:uppercase;}
+  .sched-info b{font-size:13.5px;font-weight:700;}
+  .sched-info small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .sched-time{margin-left:auto;font-family:var(--display);font-weight:700;font-size:13px;color:var(--green-700);}
+
+  .coach-msg{display:flex;gap:11px;}
+  .coach-ava{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--green-500),var(--green-700));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;}
+  .coach-bubble{flex:1;background:var(--bg-soft);border-radius:14px;border-top-left-radius:4px;padding:11px 13px;}
+  .coach-bubble .cn{font-size:12px;font-weight:800;color:var(--green-800);}
+  .coach-bubble p{font-size:12.5px;color:var(--ink-2);line-height:1.45;margin-top:4px;}
+  .coach-bubble .ct{font-size:10.5px;color:var(--muted);margin-top:6px;}
+
+  .hcp-trend{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:8px;}
+  .hcp-bar{flex:1;background:linear-gradient(to top,var(--green-500),var(--lime));border-radius:6px 6px 0 0;position:relative;}
+  .hcp-bar span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9.5px;font-weight:800;color:var(--green-800);}
+
+  /* calendar */
+  .view-toggle{display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px;}
+  .view-toggle button{flex:1;border:none;background:none;padding:9px;border-radius:11px;font-family:var(--display);font-weight:700;font-size:13px;color:var(--muted);}
+  .view-toggle button.active{background:var(--green-800);color:#fff;}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{white-space:nowrap;font-size:12px;font-weight:700;padding:7px 13px;border-radius:20px;background:#fff;border:1px solid var(--line);color:var(--ink-2);}
+  .chip.on{background:var(--green-700);color:#fff;border-color:var(--green-700);}
+  .chip.tav{background:var(--gold);color:var(--green-900);border-color:var(--gold);}
+  .cal-mini{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;}
+  .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .cal-head b{font-family:var(--display);font-weight:800;font-size:15px;color:var(--green-900);}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;}
+  .cal-grid .wd{font-size:10px;font-weight:700;color:var(--muted);padding:2px 0;}
+  .cal-day{font-size:12px;padding:7px 0;border-radius:9px;color:var(--ink-2);position:relative;}
+  .cal-day.today{background:var(--green-700);color:#fff;font-weight:800;}
+  .cal-day.ev::after{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold);}
+  .cal-day.evg::after{background:var(--green-500);}
+  .cal-day.today.ev::after{background:var(--lime);}
+  .cal-day.muted{color:#c4d1c9;}
+  .ev-item{display:flex;gap:12px;align-items:stretch;}
+  .ev-date{width:52px;flex-shrink:0;text-align:center;background:var(--bg-soft);border-radius:12px;display:flex;flex-direction:column;justify-content:center;padding:6px 0;}
+  .ev-date b{font-family:var(--display);font-weight:800;font-size:19px;color:var(--green-800);line-height:1;}
+  .ev-date small{font-size:9.5px;text-transform:uppercase;color:var(--muted);letter-spacing:.5px;margin-top:2px;}
+  .ev-body{flex:1;}
+  .ev-body h4{font-family:var(--display);font-weight:700;font-size:14px;color:var(--ink);}
+  .ev-body .ecat{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-top:4px;display:inline-block;padding:2px 7px;border-radius:7px;}
+  .ev-body p{font-size:11.5px;color:var(--muted);margin-top:5px;}
+  .ev-actions{display:flex;gap:8px;margin-top:9px;}
+
+  .trip-card{border-radius:var(--radius);overflow:hidden;position:relative;color:#fff;padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow);}
+  .trip-card.sella{background:linear-gradient(120deg,rgba(4,61,36,.15),rgba(4,61,36,.85)),linear-gradient(135deg,#2aa8d4,#1d6fa8);}
+  .trip-card.navarino{background:linear-gradient(120deg,rgba(4,61,36,.15),rgba(4,61,36,.85)),linear-gradient(135deg,#d99a3c,#a85c1d);}
+  .trip-card .tt{font-family:var(--display);font-weight:800;font-size:17px;}
+  .trip-card .td{font-size:12px;opacity:.9;margin-top:3px;}
+  .trip-card .tp{font-family:var(--display);font-weight:800;font-size:14px;margin-top:8px;color:var(--gold);}
+
+  /* arrival */
+  .arrival-hero{background:linear-gradient(150deg,var(--green-600),var(--green-900));color:#fff;border-radius:var(--radius);padding:20px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .arrival-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(182,255,61,.2),transparent 60%);}
+  .arr-time{font-family:var(--display);font-weight:800;font-size:40px;letter-spacing:-1.5px;position:relative;z-index:2;}
+  .arr-sub{font-size:13px;opacity:.85;position:relative;z-index:2;margin-top:2px;}
+  .checkin-btn{margin-top:16px;position:relative;z-index:2;}
+  .weather-strip{display:flex;gap:10px;}
+  .weather-strip .wc{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:center;}
+  .weather-strip .wc .wv{font-family:var(--display);font-weight:800;font-size:18px;color:var(--green-800);margin-top:5px;}
+  .weather-strip .wc .wk{font-size:10.5px;color:var(--muted);margin-top:2px;}
+  .lightning{display:flex;align-items:center;gap:9px;background:#e6f7ee;border:1px solid #bfe8cf;border-radius:14px;padding:11px 13px;font-size:12px;font-weight:600;color:var(--green-700);}
+  .rent-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);}
+  .rent-row:last-child{border-bottom:none;}
+  .rent-ic{width:42px;height:42px;border-radius:12px;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .rent-info b{font-size:13.5px;font-weight:700;}
+  .rent-info small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;}
+  .clip-badge{margin-left:auto;text-align:right;}
+  .clip-badge b{font-family:var(--display);font-weight:800;font-size:15px;color:var(--green-700);}
+  .clip-badge small{display:block;font-size:10px;color:var(--muted);}
+  .keeper{display:flex;gap:10px;background:#fff9ec;border:1px solid #f6e4b3;border-radius:14px;padding:12px;font-size:12px;color:#8a6d1a;line-height:1.5;}
+
+  /* profile */
+  .profile-hero{background:linear-gradient(155deg,var(--green-700),var(--green-900));border-radius:var(--radius);padding:20px;color:#fff;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .profile-hero::after{content:"";position:absolute;right:-30px;bottom:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,66,.25),transparent 70%);}
+  .pf-ava{width:76px;height:76px;border-radius:24px;margin:0 auto 12px;background:linear-gradient(140deg,var(--lime),var(--gold));display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:28px;color:var(--green-900);position:relative;z-index:2;}
+  .profile-hero h2{font-family:var(--display);font-weight:800;font-size:21px;position:relative;z-index:2;}
+  .pf-golfid{font-size:12.5px;opacity:.85;margin-top:3px;position:relative;z-index:2;}
+  .pf-tier{display:inline-flex;gap:7px;align-items:center;background:var(--gold);color:var(--green-900);font-family:var(--display);font-weight:800;font-size:12px;padding:6px 13px;border-radius:20px;margin-top:12px;position:relative;z-index:2;}
+  .wallet-card{background:linear-gradient(120deg,#0b3d26,#0a7a45);border-radius:18px;padding:16px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);border:1.5px solid var(--gold);}
+  .wallet-card::after{content:"";position:absolute;right:-20px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(182,255,61,.2),transparent 70%);}
+  .wallet-foil{position:absolute;top:0;right:0;z-index:3;display:flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--green-900);font-family:var(--display);font-weight:800;font-size:9.5px;letter-spacing:.2px;padding:5px 11px 5px 12px;border-radius:0 18px 0 14px;}
+  .wallet-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;padding-top:14px;}
+  .wallet-top .wl{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;opacity:.8;font-weight:700;}
+  .wallet-num{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:2px;margin-top:16px;position:relative;z-index:2;}
+  .wallet-foot{display:flex;justify-content:space-between;margin-top:14px;position:relative;z-index:2;font-size:11px;}
+  .wallet-foot .k{opacity:.7;text-transform:uppercase;letter-spacing:.4px;font-size:9px;}
+  .wallet-foot .v{font-weight:700;font-size:12.5px;margin-top:2px;}
+  .toggle-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);}
+  .toggle-row:last-child{border-bottom:none;}
+  .toggle-row .ti b{font-size:13.5px;font-weight:700;}
+  .toggle-row .ti small{display:block;font-size:11px;color:var(--muted);margin-top:1px;}
+  .switch{margin-left:auto;width:46px;height:27px;border-radius:20px;background:var(--green-600);position:relative;flex-shrink:0;}
+  .switch::after{content:"";position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);}
+  .switch.off{background:#d3ddd6;}
+  .switch.off::after{right:auto;left:3px;}
+  .child-link{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);}
+  .child-link:last-child{border-bottom:none;}
+  .child-link .cla{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#7b52d9,#5a34b0);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;}
+  .child-link b{font-size:13.5px;font-weight:700;}
+  .child-link small{display:block;font-size:11px;color:var(--muted);}
+  .gdpr{font-size:11px;color:var(--muted);line-height:1.5;background:var(--bg-soft);border-radius:12px;padding:11px 12px;margin-top:6px;}
+  .lang-row{display:flex;align-items:center;gap:12px;padding:13px 0;}
+  .lang-flag{width:26px;height:19px;border-radius:4px;overflow:hidden;flex-shrink:0;}
+
+  .quiet-row{display:flex;align-items:center;justify-content:space-between;background:var(--bg-soft);border-radius:14px;padding:12px 14px;margin-top:4px;}
+  .quiet-row b{font-size:13px;font-weight:700;}
+  .quiet-row small{font-size:11px;color:var(--muted);display:block;margin-top:1px;}
+  .quiet-row .qt{font-family:var(--display);font-weight:800;font-size:14px;color:var(--green-700);}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="brand-row">
+    <div class="crest">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+        <path d="M17 3c5 4 9 7 9 13 0 5-4 9-9 9s-9-4-9-9c0-6 4-9 9-13Z" fill="#14c46f"/>
+        <circle cx="17" cy="16" r="4.4" fill="#f5c542"/>
+        <path d="M17 20v11" stroke="#b6ff3d" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="app-name">Min Klubb <span>— Malmö Burlöv</span></div>
+      <div class="tagline">Hela klubben i en app.</div>
+    </div>
+  </div>
+  <div class="variation-pill">◆ Design-variant: <b>Birdie Bold</b></div>
+  <p class="positioning">
+    Den djärvare allt-i-ett-plattformen som siktar på att bli klubbens <b>enda medlemshub</b> — en Golf-ID-inloggning, ett ställe för allt.
+    Vardagsnyttan (dagens slinga, ankomst, flöde) är kilen; sedan läggs <b>en fullständig tävlingshub</b> (startlistor, självbetjänad avanmälan, live-leaderboards)
+    och en <b>samlad junior/förälder- och klubbkalender-kanal</b> ovanpå — den trovärdiga efterträdaren till SportAdmin. Kompletterar Min Golf, ersätter allt annat.
+  </p>
+</header>
+
+<div class="rail">
+
+  <!-- ============================================================ SCREEN 1: HEM ============================================================ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen hdr-dark">
+        <div class="statusbar">
+          <span>08:14</span>
+          <div class="sb-right">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4" width="3" height="8" rx="1"/><rect x="10" y="1.5" width="3" height="10.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M8.5 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8.5 0 10.4 10.4 0 0 0 1.3 3.6L2.5 5A8.4 8.4 0 0 1 8.5 2.5Z"/><path d="M8.5 6.2c1.3 0 2.5.5 3.4 1.4l1.3-1.3A6.6 6.6 0 0 0 8.5 4.4 6.6 6.6 0 0 0 3.8 6.3l1.3 1.3a4.8 4.8 0 0 1 3.4-1.4Z"/><circle cx="8.5" cy="10" r="1.7"/></svg>
+            <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="#fff" stroke-opacity=".5"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="#fff"/><rect x="23" y="4" width="2" height="5" rx="1" fill="#fff" fill-opacity=".5"/></svg>
+          </div>
+        </div>
+
+        <div class="app-header">
+          <div class="hdr-top">
+            <div style="display:flex;align-items:center;gap:11px;">
+              <div class="hdr-crest">
+                <svg width="22" height="22" viewBox="0 0 34 34" fill="none"><path d="M17 3c5 4 9 7 9 13 0 5-4 9-9 9s-9-4-9-9c0-6 4-9 9-13Z" fill="#14c46f"/><circle cx="17" cy="16" r="4.4" fill="#f5c542"/></svg>
+              </div>
+              <div class="hdr-club">Malmö Burlöv GK<small>Min Klubb</small></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="award-seal" title="Årets Golfklubb 2026 — utsedd av Föreningen Golfjournalisterna">
+                <svg width="15" height="16" viewBox="0 0 24 24" fill="none" stroke="#043d24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 3h12v5a6 6 0 0 1-12 0V3ZM6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3"/></svg>
+                <span>Årets Golfklubb<br><b style="font-weight:800;color:#8a6d1a;letter-spacing:.5px;">2026</b></span>
+              </div>
+              <div class="avatar">AL</div>
+            </div>
+          </div>
+          <div class="greet">
+            <h1>Hej Anders!</h1>
+            <p>Perfekt golfväder i Burlöv idag — 17° och lätt bris. Din boll går 08:50.</p>
+          </div>
+        </div>
+
+        <div class="content" style="padding-top:14px;">
+          <!-- banstatus -->
+          <div class="status-card">
+            <div class="status-top">
+              <div>
+                <div class="lbl">Banstatus idag</div>
+                <div class="loop-badge"><span class="dot"></span>Aktiv slinga: Röd+Vit (1–18)</div>
+              </div>
+              <div class="open-pill">● Öppen</div>
+            </div>
+            <div class="status-meta">
+              <div class="meta-chip"><div class="v">17°</div><div class="k">Lätt bris</div></div>
+              <div class="meta-chip"><div class="v">Sommar</div><div class="k">Greenfee 780 kr</div></div>
+              <div class="meta-chip"><div class="v">Klippt</div><div class="k">Greener OK</div></div>
+            </div>
+          </div>
+
+          <!-- next tee time (real utility, replaces duplicate tab shortcuts) -->
+          <div class="section-label">Din nästa starttid</div>
+          <div class="teetime-card">
+            <div class="tt-lbl">Bekräftad bokning</div>
+            <div class="tt-time">08:50</div>
+            <div class="tt-sub">Idag · Slinga Röd+Vit (1–18) · Boll 4 · 3 spelare</div>
+            <div class="tt-status">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Ej incheckad än
+            </div>
+            <div class="tt-rule">Aktiv slinga läses från GIT. Boka upp till 4 veckor i förväg — max 3 bokade (2 på helg per bana).</div>
+            <button class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l1.9 1.4 2.4-.1 1 2.2 2.2 1-.1 2.4L22 12l-1.4 1.9.1 2.4-2.2 1-1 2.2-2.4-.1L12 21l-1.9-1.4-2.4.1-1-2.2-2.2-1 .1-2.4L2 12l1.4-1.9-.1-2.4 2.2-1 1-2.2 2.4.1L12 3Z"/></svg>
+              Anmäl ankomst
+            </button>
+          </div>
+
+          <!-- Onsdagsgolfen result strip (real recurring club life) -->
+          <div class="result-strip">
+            <div class="rs-head">
+              <div class="rs-t">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0a7a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 3h12v5a6 6 0 0 1-12 0V3ZM6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3"/></svg>
+                Onsdagsgolfen
+              </div>
+              <span class="rs-when">ons 24 jun</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin:-6px 0 8px;">Poängbogey · Slinga Blå (19–27) · kl. 18:00</div>
+            <div class="rs-row"><div class="rs-pos gold">1</div><div class="rs-name">Marcus Svensson</div><div class="rs-pts">39 p</div></div>
+            <div class="rs-row"><div class="rs-pos">2</div><div class="rs-name">Johanna Ek</div><div class="rs-pts">38 p</div></div>
+            <div class="rs-row"><div class="rs-pos">3</div><div class="rs-name">Anders Lindqvist (du)</div><div class="rs-pts">36 p</div></div>
+            <div class="rs-link">
+              Se hela resultatet
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+          </div>
+
+          <div class="section-label">Från klubben <span class="count">3 nya</span></div>
+
+          <div class="card feed-card">
+            <div class="feed-thumb" style="background:linear-gradient(140deg,#0fa15b,#043d24)">KM</div>
+            <div class="feed-body">
+              <span class="feed-tag tag-tavling">Tävling</span>
+              <h4>Klubbmästerskapet 2026 — anmälan öppen</h4>
+              <p>Röd+Vit (1–18) · poängbogey. Sista anmälan måndag 6 juli kl. 23.59.</p>
+              <div class="feed-meta">
+                <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 2 tim sedan</span>
+                <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-9.5A3.5 3.5 0 0 1 12 7a3.5 3.5 0 0 1 7 3.5C19 15.4 12 20 12 20Z"/></svg> 34</span>
+                <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1 1 21 11.5Z"/></svg> 8</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card feed-card">
+            <div class="feed-thumb" style="background:linear-gradient(140deg,#0fa15b,#075a34)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C9 6 7 8 7 12a5 5 0 0 0 10 0c0-4-2-6-5-10Z"/><path d="M12 22V12"/></svg></div>
+            <div class="feed-body">
+              <span class="feed-tag tag-bana">Miljö</span>
+              <h4>Tyst på banan — robotgräsklipparna gör jobbet på natten</h4>
+              <p>Våra fossilfria robotgräsklippare klipper nattetid — tystare banor och lägre klimatavtryck. Ett av skälen till att Föreningen Golfjournalisterna utsåg oss till Årets Golfklubb 2026.</p>
+              <div class="feed-meta">
+                <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Igår</span>
+                <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-9.5A3.5 3.5 0 0 1 12 7a3.5 3.5 0 0 1 7 3.5C19 15.4 12 20 12 20Z"/></svg> 48</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card feed-card">
+            <div class="feed-thumb" style="background:linear-gradient(140deg,#f5c542,#d9a520)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18M5 3c2 0 3 1.5 3 4s-1 4-3 4M17 3v18M17 3c-2 0-3 1.5-3 4s1 4 3 4"/></svg></div>
+            <div class="feed-body">
+              <span class="feed-tag tag-mat">Restaurang</span>
+              <h4>Veckans lunch: Fläskschnitzel 129 kr</h4>
+              <p>Serveras 11–14 alla vardagar i Malmö Golfrestaurang.</p>
+              <div class="feed-meta">
+                <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Igår</span>
+                <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-9.5A3.5 3.5 0 0 1 12 7a3.5 3.5 0 0 1 7 3.5C19 15.4 12 20 12 20Z"/></svg> 21</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="home-ind light"></div>
+
+        <div class="tabbar">
+          <div class="tab active"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="#043d24" stroke-width="2"><path d="M3 11 12 3l9 8M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Hem</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v18M6 4h11l-2 4 2 4H6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Tävling</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke-linecap="round"/></svg></div>Junior</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg></div>Kalender</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" stroke-linecap="round"/></svg></div>Profil</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">Hem — Min Klubb<small>Skärm 1 · En inloggning, hela klubben</small></div>
+  </div>
+
+  <!-- ============================================================ SCREEN 2: TÄVLINGAR ============================================================ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="statusbar">
+          <span>09:24</span>
+          <div class="sb-right">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="#0d1912"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4" width="3" height="8" rx="1"/><rect x="10" y="1.5" width="3" height="10.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="#0d1912"><path d="M8.5 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8.5 0 10.4 10.4 0 0 0 1.3 3.6L2.5 5A8.4 8.4 0 0 1 8.5 2.5Z"/><path d="M8.5 6.2c1.3 0 2.5.5 3.4 1.4l1.3-1.3A6.6 6.6 0 0 0 8.5 4.4 6.6 6.6 0 0 0 3.8 6.3l1.3 1.3a4.8 4.8 0 0 1 3.4-1.4Z"/><circle cx="8.5" cy="10" r="1.7"/></svg>
+            <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="#0d1912" stroke-opacity=".4"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="#0d1912"/><rect x="23" y="4" width="2" height="5" rx="1" fill="#0d1912" fill-opacity=".4"/></svg>
+          </div>
+        </div>
+
+        <div class="sub-header">
+          <div class="sh-crest"><svg width="15" height="15" viewBox="0 0 34 34" fill="none"><path d="M17 3c5 4 9 7 9 13 0 5-4 9-9 9s-9-4-9-9c0-6 4-9 9-13Z" fill="#14c46f"/><circle cx="17" cy="16" r="4.4" fill="#f5c542"/></svg></div>
+          <div class="sh-name">Tävlingar<small>Malmö Burlöv GK</small></div>
+        </div>
+
+        <div class="content" style="padding-top:14px;">
+          <div class="screen-title">
+            <h2>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a7a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 3h12v5a6 6 0 0 1-12 0V3ZM6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3"/></svg>
+              Tävlingar
+            </h2>
+            <p>Ersätter anslagstavlan och telefonkön 07:30–08:00.</p>
+          </div>
+
+          <!-- din startlista -->
+          <div class="startlist">
+            <div class="sl-tag">◆ Din startlista · Klubbmästerskapet · Runda 1</div>
+            <div style="font-family:var(--display);font-weight:800;font-size:19px;margin-top:6px;position:relative;z-index:2;">Söndag 12 juli</div>
+            <div class="sl-grid">
+              <div class="sl-cell"><div class="k">Din starttid</div><div class="v">08:42</div></div>
+              <div class="sl-cell"><div class="k">Starthål</div><div class="v">Hål 10</div></div>
+              <div class="sl-cell"><div class="k">Boll</div><div class="v">Boll 7</div></div>
+              <div class="sl-cell"><div class="k">Spelhandicap</div><div class="v">14</div></div>
+            </div>
+            <div class="sl-players">
+              <div class="k">Din boll</div>
+              <div class="player-row"><span class="pdot">AL</span>Anders Lindqvist <span class="hcp">18,2</span></div>
+              <div class="player-row"><span class="pdot">MS</span>Marcus Svensson <span class="hcp">11,4</span></div>
+              <div class="player-row"><span class="pdot">EK</span>Erik Karlsson <span class="hcp">21,7</span></div>
+            </div>
+            <div style="margin-top:14px;position:relative;z-index:2;">
+              <button class="btn btn-lime">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#043d24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                Öppna live-leaderboard
+              </button>
+            </div>
+          </div>
+
+          <div class="cutoff-note" style="margin-top:14px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8a6d1a" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span><b>Avanmälan senast 48 tim före start.</b> Efter det gäller klubbens ordinarie regler — ring inte längre, allt sker här i appen.</span>
+          </div>
+          <button class="btn btn-danger" style="margin-top:10px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+            Jag kan inte spela (avanmäl)
+          </button>
+
+          <div class="section-label">Kommande tävlingar <span class="count">6</span></div>
+
+          <div class="card comp-item">
+            <div class="comp-head">
+              <div>
+                <div class="comp-title">Klubbmästerskapet 2026</div>
+                <div class="comp-sub">12–13 juli · Poängbogey (Stableford) · Röd+Vit (1–18)</div>
+              </div>
+              <span class="badge badge-registered"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Anmäld</span>
+            </div>
+            <div class="comp-sub">Anmälda: 84 · Sista anmälan 6 juli</div>
+            <div class="comp-foot">
+              <button class="btn btn-outline sm" style="flex:1">Startlista</button>
+              <button class="btn btn-ghost sm" style="flex:1">Detaljer</button>
+            </div>
+          </div>
+
+          <div class="card comp-item">
+            <div class="comp-head">
+              <div>
+                <div class="comp-title">Onsdagsgolfen</div>
+                <div class="comp-sub">Varje onsdag · 18:00 · Poängbogey · Slinga Blå (19–27)</div>
+              </div>
+              <span class="badge badge-open">Öppen</span>
+            </div>
+            <div class="comp-sub">Anmälningsfönster stänger tisdag 20:00</div>
+            <div class="comp-foot">
+              <button class="btn btn-gold sm" style="flex:1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>Anmäl i Min Golf</button>
+              <button class="btn btn-ghost sm" style="flex:1">Detaljer</button>
+            </div>
+          </div>
+
+          <div class="card comp-item">
+            <div class="comp-head">
+              <div>
+                <div class="comp-title">Burlöv Open — Sponsorcup</div>
+                <div class="comp-sub">26 juli · Poängbogey · Shotgun 09:00 · Röd+Vit (1–18)</div>
+              </div>
+              <span class="badge badge-open">Öppen</span>
+            </div>
+            <div class="comp-sub">Anmälda: 41 / 96 platser</div>
+            <div class="comp-foot">
+              <button class="btn btn-gold sm" style="flex:1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>Anmäl i Min Golf</button>
+              <button class="btn btn-ghost sm" style="flex:1">Detaljer</button>
+            </div>
+          </div>
+
+          <div class="card comp-item">
+            <div class="comp-head">
+              <div>
+                <div class="comp-title">Damernas Sommarslag</div>
+                <div class="comp-sub">Pågår nu · Slinga Vit (10–18)</div>
+              </div>
+              <span class="badge badge-live"><span class="lv"></span>Live</span>
+            </div>
+            <div class="comp-foot">
+              <button class="btn btn-primary sm" style="flex:1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Följ live</button>
+            </div>
+          </div>
+        </div>
+        <div class="home-ind"></div>
+
+        <div class="tabbar">
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Hem</div>
+          <div class="tab active"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="#043d24" stroke-width="2"><path d="M6 3v18M6 4h11l-2 4 2 4H6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Tävling</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke-linecap="round"/></svg></div>Junior</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg></div>Kalender</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" stroke-linecap="round"/></svg></div>Profil</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">Tävlingar<small>Skärm 2 · Startlista + självbetjänad avanmälan</small></div>
+  </div>
+
+  <!-- ============================================================ SCREEN 3: LIVE LEADERBOARD ============================================================ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen hdr-dark">
+        <div class="statusbar">
+          <span>13:07</span>
+          <div class="sb-right">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4" width="3" height="8" rx="1"/><rect x="10" y="1.5" width="3" height="10.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M8.5 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8.5 0 10.4 10.4 0 0 0 1.3 3.6L2.5 5A8.4 8.4 0 0 1 8.5 2.5Z"/><path d="M8.5 6.2c1.3 0 2.5.5 3.4 1.4l1.3-1.3A6.6 6.6 0 0 0 8.5 4.4 6.6 6.6 0 0 0 3.8 6.3l1.3 1.3a4.8 4.8 0 0 1 3.4-1.4Z"/><circle cx="8.5" cy="10" r="1.7"/></svg>
+            <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="#fff" stroke-opacity=".5"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="#fff"/><rect x="23" y="4" width="2" height="5" rx="1" fill="#fff" fill-opacity=".5"/></svg>
+          </div>
+        </div>
+
+        <div class="app-header plain lb-live" style="border-radius:0;padding-bottom:16px;position:relative;">
+          <div class="hdr-top">
+            <div style="display:flex;align-items:center;gap:11px;">
+              <div class="hdr-crest"><svg width="22" height="22" viewBox="0 0 34 34" fill="none"><path d="M17 3c5 4 9 7 9 13 0 5-4 9-9 9s-9-4-9-9c0-6 4-9 9-13Z" fill="#14c46f"/><circle cx="17" cy="16" r="4.4" fill="#f5c542"/></svg></div>
+              <div class="hdr-club">Klubbmästerskapet<small>Runda 1 · Poängbogey · Live</small></div>
+            </div>
+            <span class="badge badge-live" style="background:rgba(255,90,82,.2);color:#ffb0ac;"><span class="lv"></span>LIVE</span>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px;font-size:12px;">
+            <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:7px 12px;display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Uppdaterad 13:06</div>
+            <div style="background:rgba(182,255,61,.15);border:1px solid rgba(182,255,61,.4);color:var(--lime);border-radius:10px;padding:7px 12px;display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b6ff3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M12 4l7 2-7 3"/><circle cx="12" cy="21" r="1.4" fill="#b6ff3d" stroke="none"/></svg>68 spelare på banan</div>
+          </div>
+        </div>
+
+        <div class="content" style="padding-top:14px;">
+          <div class="lb-tabs">
+            <div class="lb-tab active">Netto (Stableford)</div>
+            <div class="lb-tab">Brutto (slag)</div>
+          </div>
+
+          <p style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);margin:-4px 0 12px 2px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0a7a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 21V4M12 4l7 2-7 3"/></svg>
+            Två-tee-start · bollarna gick ut från hål 1 och hål 10. <b style="color:var(--green-800);font-weight:700;">thru</b> = spelade hål från egen start.
+          </p>
+          <p style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);margin:-6px 0 12px 2px;">
+            <span class="lb-move up" style="margin:0;">▲</span><span class="lb-move down" style="margin:0;">▼</span>
+            = rörelse sedan senaste uppdatering (13:06).
+          </p>
+
+          <div class="lb-row">
+            <div class="lb-pos gold"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d9a520" stroke-width="2.2" style="position:absolute;opacity:.82;" stroke-linecap="round"><path d="M7 21c-4-1.2-5.5-4.8-5.5-9.5M17 21c4-1.2 5.5-4.8 5.5-9.5"/></svg><span style="position:relative;z-index:1;">1</span></div>
+            <div class="lb-name"><b>Johanna Ek</b><small>Boll 3 · hål 14 · thru 13</small></div>
+            <div><span class="lb-score">38 p</span><span class="lb-move up">▲2</span></div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-pos">2</div>
+            <div class="lb-name"><b>Marcus Svensson</b><small>Boll 7 · hål 5 · thru 13</small></div>
+            <div><span class="lb-score">37 p</span><span class="lb-move up">▲1</span></div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-pos">3</div>
+            <div class="lb-name"><b>Fredrik Nyström</b><small>Boll 5 · hål 17 · thru 16</small></div>
+            <div><span class="lb-score">36 p</span><span class="lb-move down">▼1</span></div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-pos">4</div>
+            <div class="lb-name"><b>Sofia Bergström</b><small>Boll 2 · hål 11 · thru 10</small></div>
+            <div><span class="lb-score">35 p</span></div>
+          </div>
+          <div class="lb-gap" title="Plats 5–6 dolda"><span style="letter-spacing:3px;">···</span><span style="font-size:10px;letter-spacing:.4px;margin-left:8px;opacity:.85;">Plats 5–6</span></div>
+          <div class="lb-row me">
+            <div class="lb-pos">7</div>
+            <div class="lb-name"><b>Anders Lindqvist (du)</b><small>Boll 7 · hål 5 · thru 13</small></div>
+            <div><span class="lb-score">33 p</span><span class="lb-move up">▲3</span></div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-pos">8</div>
+            <div class="lb-name"><b>Erik Karlsson</b><small>Boll 7 · hål 5 · thru 13</small></div>
+            <div><span class="lb-score">32 p</span></div>
+          </div>
+
+          <div class="section-label" style="margin-top:16px;">Sidotävlingar</div>
+          <div class="sub-cards">
+            <div class="sub-card">
+              <div class="st"><span class="gold-dot"></span>Longest Drive · hål 4</div>
+              <div class="sn">Marcus Svensson</div>
+              <div class="sv">281 m</div>
+            </div>
+            <div class="sub-card">
+              <div class="st"><span class="gold-dot"></span>Närmast pinnen · hål 8</div>
+              <div class="sn">Johanna Ek</div>
+              <div class="sv">1,84 m</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button class="btn btn-outline" style="flex:1;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="17" cy="18" r="2.6"/><path d="M8.3 10.8 14.7 7.2M8.3 13.2 14.7 16.8"/></svg>Dela länk</button>
+            <button class="btn btn-primary" style="flex:1;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Klubbhus-TV</button>
+          </div>
+          <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:12px;">Läsning från GIT · resultat verifieras i GIT efter avslutad runda</p>
+        </div>
+        <div class="home-ind light"></div>
+      </div>
+    </div>
+    <div class="caption">Live Leaderboard<small>Skärm 3 · Brandad live-upplevelse + TV-läge</small></div>
+  </div>
+
+  <!-- ============================================================ SCREEN 4: JUNIOR & TRÄNING ============================================================ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="statusbar">
+          <span>16:41</span>
+          <div class="sb-right">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="#0d1912"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4" width="3" height="8" rx="1"/><rect x="10" y="1.5" width="3" height="10.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="#0d1912"><path d="M8.5 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8.5 0 10.4 10.4 0 0 0 1.3 3.6L2.5 5A8.4 8.4 0 0 1 8.5 2.5Z"/><path d="M8.5 6.2c1.3 0 2.5.5 3.4 1.4l1.3-1.3A6.6 6.6 0 0 0 8.5 4.4 6.6 6.6 0 0 0 3.8 6.3l1.3 1.3a4.8 4.8 0 0 1 3.4-1.4Z"/><circle cx="8.5" cy="10" r="1.7"/></svg>
+            <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="#0d1912" stroke-opacity=".4"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="#0d1912"/><rect x="23" y="4" width="2" height="5" rx="1" fill="#0d1912" fill-opacity=".4"/></svg>
+          </div>
+        </div>
+
+        <div class="sub-header">
+          <div class="sh-crest"><svg width="15" height="15" viewBox="0 0 34 34" fill="none"><path d="M17 3c5 4 9 7 9 13 0 5-4 9-9 9s-9-4-9-9c0-6 4-9 9-13Z" fill="#14c46f"/><circle cx="17" cy="16" r="4.4" fill="#f5c542"/></svg></div>
+          <div class="sh-name">Junior &amp; Träning<small>Malmö Burlöv GK</small></div>
+        </div>
+
+        <div class="content" style="padding-top:14px;">
+          <div class="screen-title">
+            <h2>Junior &amp; Träning</h2>
+            <p>Efterträdaren till SportAdmin — allt under ett Golf-ID.</p>
+          </div>
+
+          <div class="child-card">
+            <div class="child-ava">WL</div>
+            <div>
+              <h3>Wilma Lindqvist</h3>
+              <p>10 år · Golf-ID 151007-002</p>
+              <span class="grp-pill">Team Future</span>
+            </div>
+          </div>
+
+          <div class="view-toggle" style="margin-top:12px;margin-bottom:0;">
+            <button type="button">Knattar</button>
+            <button type="button" class="active">Team Future</button>
+            <button type="button">Team Elit</button>
+          </div>
+
+          <div class="section-label">Veckans träning</div>
+          <div class="card tight">
+            <div class="sched-row">
+              <div class="sched-day"><b>TIS</b><small>30 jun</small></div>
+              <div class="sched-info"><b>Team Future — teknik</b><small>Toptracer-range + korthålsbana · tränare Emma</small></div>
+              <div class="sched-time">17:00–18:30</div>
+            </div>
+            <div class="sched-row">
+              <div class="sched-day"><b>TOR</b><small>2 jul</small></div>
+              <div class="sched-info"><b>Team Future — spel på bana</b><small>9 hål · Slinga Blå (19–27) · samling p-plats</small></div>
+              <div class="sched-time">17:30–19:00</div>
+            </div>
+          </div>
+          <div class="lightning" style="margin-top:10px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a7a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+            Toptracer-range med infravärme — träning året runt.
+          </div>
+
+          <div class="section-label">Meddelande från tränare</div>
+          <div class="card">
+            <div class="coach-msg">
+              <div class="coach-ava">EM</div>
+              <div class="coach-bubble">
+                <div class="cn">Emma Persson · Team Future</div>
+                <p>Hej föräldrar! På torsdag spelar vi 9 hål på Slinga Blå (19–27). Ta med regnkläder — det kan komma skurar. Samling 17:15 vid p-platsen.</p>
+                <div class="ct">Idag 15:20 · skickat som push</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button class="btn btn-primary sm" style="flex:1;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Wilma kommer</button>
+              <button class="btn btn-danger sm" style="flex:1;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Kan inte komma</button>
+            </div>
+          </div>
+
+          <div class="section-label">Boka läger &amp; Grönt Kort</div>
+          <div class="card comp-item">
+            <div class="comp-head">
+              <div>
+                <div class="comp-title">Golfens Sommarskola v.31</div>
+                <div class="comp-sub">28 jul–1 aug · 09–15 dagligen · 12 platser kvar</div>
+              </div>
+              <span class="badge badge-open">Öppen</span>
+            </div>
+            <button class="btn btn-gold sm" style="width:100%;">Boka · 1 450 kr med Swish</button>
+          </div>
+
+          <div class="section-label">Inkludering</div>
+          <div class="card" style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:42px;height:42px;border-radius:12px;flex-shrink:0;background:linear-gradient(140deg,var(--green-500),var(--green-700));display:flex;align-items:center;justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 11l2 2 3-3"/></svg>
+            </div>
+            <div>
+              <div style="font-family:var(--display);font-weight:800;font-size:14.5px;color:var(--green-900);">FIFH Paragolf</div>
+              <p style="font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45;">Paragolfträning måndagar &amp; onsdagar i samarbete med FIFH. Inkludering och samhällsnytta — en plats för alla, med mycket engagerade tränare.</p>
+            </div>
+          </div>
+
+          <div class="section-label">Handicap-trend · Wilma</div>
+          <div class="card tight">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><div style="font-family:var(--display);font-weight:800;font-size:22px;color:var(--green-700);">36,2</div><div style="font-size:11px;color:var(--muted);">Aktuellt WHS (endast läsning)</div></div>
+              <span class="badge badge-open">↓ 4,3 i år</span>
+            </div>
+            <div class="hcp-trend">
+              <div class="hcp-bar" style="height:90%"><span>54</span></div>
+              <div class="hcp-bar" style="height:78%"><span>48</span></div>
+              <div class="hcp-bar" style="height:64%"><span>44</span></div>
+              <div class="hcp-bar" style="height:52%"><span>40</span></div>
+              <div class="hcp-bar" style="height:44%"><span>38</span></div>
+              <div class="hcp-bar" style="height:38%"><span>36</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="home-ind"></div>
+
+        <div class="tabbar">
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Hem</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v18M6 4h11l-2 4 2 4H6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Tävling</div>
+          <div class="tab active"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="#043d24" stroke-width="2"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke-linecap="round"/></svg></div>Junior</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg></div>Kalender</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" stroke-linecap="round"/></svg></div>Profil</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">Junior &amp; Träning<small>Skärm 4 · Tränare→förälder, scheman &amp; frånvaro</small></div>
+  </div>
+
+  <!-- ============================================================ SCREEN 5: KLUBBKALENDER ============================================================ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="statusbar">
+          <span>10:12</span>
+          <div class="sb-right">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="#0d1912"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4" width="3" height="8" rx="1"/><rect x="10" y="1.5" width="3" height="10.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="#0d1912"><path d="M8.5 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8.5 0 10.4 10.4 0 0 0 1.3 3.6L2.5 5A8.4 8.4 0 0 1 8.5 2.5Z"/><path d="M8.5 6.2c1.3 0 2.5.5 3.4 1.4l1.3-1.3A6.6 6.6 0 0 0 8.5 4.4 6.6 6.6 0 0 0 3.8 6.3l1.3 1.3a4.8 4.8 0 0 1 3.4-1.4Z"/><circle cx="8.5" cy="10" r="1.7"/></svg>
+            <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="#0d1912" stroke-opacity=".4"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="#0d1912"/><rect x="23" y="4" width="2" height="5" rx="1" fill="#0d1912" fill-opacity=".4"/></svg>
+          </div>
+        </div>
+
+        <div class="sub-header">
+          <div class="sh-crest"><svg width="15" height="15" viewBox="0 0 34 34" fill="none"><path d="M17 3c5 4 9 7 9 13 0 5-4 9-9 9s-9-4-9-9c0-6 4-9 9-13Z" fill="#14c46f"/><circle cx="17" cy="16" r="4.4" fill="#f5c542"/></svg></div>
+          <div class="sh-name">Klubbkalender<small>Malmö Burlöv GK</small></div>
+        </div>
+
+        <div class="content" style="padding-top:14px;">
+          <div class="screen-title">
+            <h2>Klubbkalender</h2>
+            <p>En kalender istället för sex spridda undersidor.</p>
+          </div>
+
+          <div class="view-toggle">
+            <button class="active">Månad</button>
+            <button>Lista</button>
+          </div>
+
+          <div class="chips">
+            <div class="chip on">Alla</div>
+            <div class="chip">Herr</div>
+            <div class="chip">Dam</div>
+            <div class="chip">Senior</div>
+            <div class="chip">Junior</div>
+            <div class="chip tav">Tävling</div>
+            <div class="chip">Kurser</div>
+          </div>
+
+          <div class="cal-mini">
+            <div class="cal-head">
+              <b>Juli 2026</b>
+              <div style="display:flex;gap:6px;color:var(--muted);font-size:14px;">‹ ›</div>
+            </div>
+            <div class="cal-grid">
+              <div class="wd">M</div><div class="wd">T</div><div class="wd">O</div><div class="wd">T</div><div class="wd">F</div><div class="wd">L</div><div class="wd">S</div>
+              <div class="cal-day muted">30</div><div class="cal-day today ev">1</div><div class="cal-day evg">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day evg">6</div>
+              <div class="cal-day evg">7</div><div class="cal-day ev">8</div><div class="cal-day">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day ev">12</div><div class="cal-day ev">13</div>
+              <div class="cal-day evg">14</div><div class="cal-day ev">15</div><div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day evg">20</div>
+              <div class="cal-day evg">21</div><div class="cal-day ev">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day ev">26</div><div class="cal-day evg">27</div>
+              <div class="cal-day ev">28</div><div class="cal-day ev">29</div><div class="cal-day">30</div><div class="cal-day ev">31</div><div class="cal-day muted">1</div><div class="cal-day muted">2</div><div class="cal-day muted">3</div>
+            </div>
+          </div>
+
+          <div class="section-label">Denna vecka</div>
+
+          <div class="card ev-item">
+            <div class="ev-date"><b>1</b><small>ons</small></div>
+            <div class="ev-body">
+              <h4>Onsdagsgolfen</h4>
+              <span class="ecat" style="background:#fff2d6;color:var(--gold-deep);">Tävling · återkommande</span>
+              <p>18:00 · Slinga Blå (19–27) · Poängbogey · anmälan i Min Golf</p>
+              <div class="ev-actions"><span class="badge badge-registered" style="flex:1;justify-content:center;padding:10px;font-size:12px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Anmäld</span><button class="btn btn-outline sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Kalender</button></div>
+            </div>
+          </div>
+
+          <div class="card ev-item">
+            <div class="ev-date"><b>2</b><small>tor</small></div>
+            <div class="ev-body">
+              <h4>Grönt Kort — nybörjarkurs</h4>
+              <span class="ecat" style="background:#e6f7ee;color:var(--green-700);">Kurs · korthålsbana</span>
+              <p>17:30 · introduktion på korthålsbanan &amp; Toptracer-range · 4 platser kvar</p>
+              <div class="ev-actions"><button class="btn btn-gold sm" style="flex:1;">Boka plats · 1 450 kr</button><button class="btn btn-outline sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Kalender</button></div>
+            </div>
+          </div>
+
+          <div class="card ev-item">
+            <div class="ev-date"><b>6</b><small>mån</small></div>
+            <div class="ev-body">
+              <h4>FIFH Paragolf</h4>
+              <span class="ecat" style="background:#e5f0ff;color:var(--blue);">Inkludering · samhällsnytta</span>
+              <p>17:00 · måndag &amp; onsdag · paragolfträning i samarbete med FIFH</p>
+              <div class="ev-actions"><button class="btn btn-outline sm" style="flex:1;">Läs mer</button><button class="btn btn-outline sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Kalender</button></div>
+            </div>
+          </div>
+
+          <div class="card ev-item">
+            <div class="ev-date"><b>6</b><small>mån</small></div>
+            <div class="ev-body">
+              <h4>Måndagsgolf</h4>
+              <span class="ecat" style="background:#e6f7ee;color:var(--green-700);">Senior · återkommande</span>
+              <p>09:00 · Gemensam start · fika efteråt i restaurangen</p>
+              <div class="ev-actions"><button class="btn btn-outline sm" style="flex:1;">Anmäl intresse</button><button class="btn btn-outline sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Kalender</button></div>
+            </div>
+          </div>
+
+          <div class="card ev-item">
+            <div class="ev-date"><b>7</b><small>tis</small></div>
+            <div class="ev-body">
+              <h4>Tisdagsdam</h4>
+              <span class="ecat" style="background:#ffe9f2;color:#d94d8a;">Dam · återkommande</span>
+              <p>17:30 · 9 hål · Slinga Vit (10–18) · alla damer välkomna</p>
+              <div class="ev-actions"><button class="btn btn-outline sm" style="flex:1;">Anmäl intresse</button><button class="btn btn-outline sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Kalender</button></div>
+            </div>
+          </div>
+
+          <div class="section-label">Klubbresor</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="trip-card sella">
+              <div class="tt">La Sella</div>
+              <div class="td">Alicante · 8–12 okt</div>
+              <div class="tp">fr. 8 900 kr</div>
+            </div>
+            <div class="trip-card navarino">
+              <div class="tt">Costa Navarino</div>
+              <div class="td">Grekland · 5–10 nov</div>
+              <div class="tp">fr. 12 400 kr</div>
+            </div>
+          </div>
+        </div>
+        <div class="home-ind"></div>
+
+        <div class="tabbar">
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Hem</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v18M6 4h11l-2 4 2 4H6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Tävling</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke-linecap="round"/></svg></div>Junior</div>
+          <div class="tab active"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="#043d24" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg></div>Kalender</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" stroke-linecap="round"/></svg></div>Profil</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">Klubbkalender<small>Skärm 5 · Filtrerbar, RSVP &amp; klubbresor</small></div>
+  </div>
+
+  <!-- ============================================================ SCREEN 6: ANMÄL ANKOMST & BANA ============================================================ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="statusbar">
+          <span>08:33</span>
+          <div class="sb-right">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="#0d1912"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4" width="3" height="8" rx="1"/><rect x="10" y="1.5" width="3" height="10.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="#0d1912"><path d="M8.5 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8.5 0 10.4 10.4 0 0 0 1.3 3.6L2.5 5A8.4 8.4 0 0 1 8.5 2.5Z"/><path d="M8.5 6.2c1.3 0 2.5.5 3.4 1.4l1.3-1.3A6.6 6.6 0 0 0 8.5 4.4 6.6 6.6 0 0 0 3.8 6.3l1.3 1.3a4.8 4.8 0 0 1 3.4-1.4Z"/><circle cx="8.5" cy="10" r="1.7"/></svg>
+            <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="#0d1912" stroke-opacity=".4"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="#0d1912"/><rect x="23" y="4" width="2" height="5" rx="1" fill="#0d1912" fill-opacity=".4"/></svg>
+          </div>
+        </div>
+
+        <div class="sub-header">
+          <div class="sh-crest"><svg width="15" height="15" viewBox="0 0 34 34" fill="none"><path d="M17 3c5 4 9 7 9 13 0 5-4 9-9 9s-9-4-9-9c0-6 4-9 9-13Z" fill="#14c46f"/><circle cx="17" cy="16" r="4.4" fill="#f5c542"/></svg></div>
+          <div class="sh-name">Anmäl ankomst<small>Malmö Burlöv GK</small></div>
+        </div>
+
+        <div class="content" style="padding-top:14px;">
+          <div class="screen-title">
+            <h2>Anmäl ankomst</h2>
+            <p>Ett tryck — kopplat till din starttid i GIT.</p>
+          </div>
+
+          <div class="arrival-hero">
+            <div style="position:relative;z-index:2;font-size:11px;text-transform:uppercase;letter-spacing:.7px;opacity:.85;font-weight:700;">Din starttid idag</div>
+            <div class="arr-time">08:50</div>
+            <div class="arr-sub">Slinga Röd+Vit (1–18) · Boll 4 · 3 spelare</div>
+            <button class="btn btn-lime checkin-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#043d24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l1.9 1.4 2.4-.1 1 2.2 2.2 1-.1 2.4L22 12l-1.4 1.9.1 2.4-2.2 1-1 2.2-2.4-.1L12 21l-1.9-1.4-2.4.1-1-2.2-2.2-1 .1-2.4L2 12l1.4-1.9-.1-2.4 2.2-1 1-2.2 2.4.1L12 3Z"/></svg>
+              Checka in — jag är på plats
+            </button>
+          </div>
+
+          <div class="card" style="margin-top:14px;display:flex;align-items:center;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:13px;background:#e6f7ee;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0fa15b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div><b style="font-size:14px;">Aktiv slinga bekräftad: Röd+Vit (1–18)</b><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Läses direkt från GIT · max 3 bokade starttider (2 på helg per bana)</div></div>
+          </div>
+
+          <div class="section-label">Väder &amp; åska</div>
+          <div class="weather-strip">
+            <div class="wc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#075a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><div class="wv">17°</div><div class="wk">Klart</div></div>
+            <div class="wc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#075a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h9a2.5 2.5 0 1 1-2.5 2.5"/></svg><div class="wv">4 m/s</div><div class="wk">SV bris</div></div>
+            <div class="wc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#075a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg><div class="wv">10%</div><div class="wk">Nederbörd</div></div>
+          </div>
+          <div class="lightning" style="margin-top:10px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a7a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+            Ingen åska prognostiserad — säkert att spela hela dagen.
+          </div>
+
+          <div class="section-label">Boka buggy &amp; vagn</div>
+          <div class="card tight">
+            <div class="rent-row">
+              <div class="rent-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#075a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h9l3-5h4a2 2 0 0 1 2 2v3M3 15V9a1 1 0 0 1 1-1h5M3 15h18"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+              <div class="rent-info"><b>Golfbil (buggy)</b><small>El · 2 platser · 350 kr / runda</small></div>
+              <button class="btn btn-gold sm">Boka</button>
+            </div>
+            <div class="rent-row">
+              <div class="rent-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#075a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M7 17h8l3-6h-4M11 11l2-5h3M4 11h5"/></svg></div>
+              <div class="rent-info"><b>Scooter</b><small>1 plats · från 120 kr</small></div>
+              <button class="btn btn-gold sm">Boka</button>
+            </div>
+            <div class="rent-row">
+              <div class="rent-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#075a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h2l2 9h8M8 8h12l-1.5 6M6 5 5 3H3"/><circle cx="10" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></div>
+              <div class="rent-info"><b>Trehjulig vagn</b><small>Manuell · dra av från klippkort</small></div>
+              <div class="clip-badge"><b>8</b><small>klipp kvar</small></div>
+            </div>
+          </div>
+          <button class="btn btn-outline" style="margin-top:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Fyll på klippkort med Swish</button>
+
+          <div class="section-label">Greenkeepern noterar</div>
+          <div class="keeper">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8a6d1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;"><path d="M12 21v-8M12 13c0-3 2-5 5-5 0 3-2 5-5 5ZM12 13c0-3-2-5-5-5 0 3 2 5 5 5Z"/></svg>
+            <span>God morgon! Greenerna dressades igår och rullar något långsammare. Bunkrar på hål 5 och 12 är under omläggning — spela som marktjänst. Robotklipparna har gått hela natten — fairways är fina. // Patrik, banchef</span>
+          </div>
+        </div>
+        <div class="home-ind"></div>
+
+        <div class="tabbar">
+          <div class="tab active"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="#043d24" stroke-width="2"><path d="M3 11 12 3l9 8M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Hem</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v18M6 4h11l-2 4 2 4H6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Tävling</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke-linecap="round"/></svg></div>Junior</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg></div>Kalender</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" stroke-linecap="round"/></svg></div>Profil</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">Anmäl ankomst &amp; Bana<small>Skärm 6 · Incheckning, buggy, väder &amp; banchef</small></div>
+  </div>
+
+  <!-- ============================================================ SCREEN 7: MIN PROFIL ============================================================ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="statusbar">
+          <span>19:58</span>
+          <div class="sb-right">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="#0d1912"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4" width="3" height="8" rx="1"/><rect x="10" y="1.5" width="3" height="10.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="#0d1912"><path d="M8.5 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8.5 0 10.4 10.4 0 0 0 1.3 3.6L2.5 5A8.4 8.4 0 0 1 8.5 2.5Z"/><path d="M8.5 6.2c1.3 0 2.5.5 3.4 1.4l1.3-1.3A6.6 6.6 0 0 0 8.5 4.4 6.6 6.6 0 0 0 3.8 6.3l1.3 1.3a4.8 4.8 0 0 1 3.4-1.4Z"/><circle cx="8.5" cy="10" r="1.7"/></svg>
+            <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="#0d1912" stroke-opacity=".4"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="#0d1912"/><rect x="23" y="4" width="2" height="5" rx="1" fill="#0d1912" fill-opacity=".4"/></svg>
+          </div>
+        </div>
+
+        <div class="sub-header">
+          <div class="sh-crest"><svg width="15" height="15" viewBox="0 0 34 34" fill="none"><path d="M17 3c5 4 9 7 9 13 0 5-4 9-9 9s-9-4-9-9c0-6 4-9 9-13Z" fill="#14c46f"/><circle cx="17" cy="16" r="4.4" fill="#f5c542"/></svg></div>
+          <div class="sh-name">Min Profil<small>Malmö Burlöv GK</small></div>
+        </div>
+
+        <div class="content" style="padding-top:14px;">
+          <div class="profile-hero">
+            <div class="pf-ava">AL</div>
+            <h2>Anders Lindqvist</h2>
+            <div class="pf-golfid">Golf-ID 780612-004 · Malmö Burlöv GK</div>
+            <div class="pf-tier"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#043d24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21 12 18.5 16.5 21 15 13.5"/></svg>Senior full vecka · Spelrätt aktiv</div>
+          </div>
+
+          <div class="section-label">WHS Handicap (endast läsning)</div>
+          <div class="card tight">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><div style="font-family:var(--display);font-weight:800;font-size:24px;color:var(--green-700);">18,2</div><div style="font-size:11px;color:var(--muted);">Officiell WHS · synk från GIT</div></div>
+              <span class="badge badge-open">↓ 1,4 i år</span>
+            </div>
+            <div class="hcp-trend">
+              <div class="hcp-bar" style="height:82%"><span>19,6</span></div>
+              <div class="hcp-bar" style="height:76%"><span>19,1</span></div>
+              <div class="hcp-bar" style="height:70%"><span>18,8</span></div>
+              <div class="hcp-bar" style="height:60%"><span>18,5</span></div>
+              <div class="hcp-bar" style="height:52%"><span>18,3</span></div>
+              <div class="hcp-bar" style="height:48%"><span>18,2</span></div>
+            </div>
+          </div>
+
+          <div class="section-label">Digitalt medlemskort</div>
+          <div class="wallet-card">
+            <div class="wallet-foil"><svg width="13" height="14" viewBox="0 0 24 24" fill="none" stroke="#043d24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 3h12v5a6 6 0 0 1-12 0V3ZM6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3"/></svg><span>Årets Golfklubb 2026</span></div>
+            <div class="wallet-top">
+              <div class="wl">Malmö Burlöv GK · Medlem 2026</div>
+              <svg width="24" height="24" viewBox="0 0 34 34" fill="none"><path d="M17 3c5 4 9 7 9 13 0 5-4 9-9 9s-9-4-9-9c0-6 4-9 9-13Z" fill="#14c46f"/><circle cx="17" cy="16" r="4" fill="#f5c542"/></svg>
+            </div>
+            <div class="wallet-num" style="letter-spacing:1px;">780612-004</div>
+            <div class="wallet-foot">
+              <div><div class="k">Namn</div><div class="v">Anders Lindqvist</div></div>
+              <div><div class="k">Kategori</div><div class="v">Senior full</div></div>
+              <div><div class="k">Giltigt</div><div class="v">2026</div></div>
+            </div>
+          </div>
+          <button class="btn btn-outline" style="margin-top:8px;">＋ Lägg till i Apple Wallet</button>
+
+          <div class="section-label">Push-notiser per kategori</div>
+          <div class="card tight">
+            <div class="toggle-row"><div class="ti"><b>Banstatus &amp; väder</b><small>Stängd bana, åska, byte av aktiv slinga</small></div><div class="switch"></div></div>
+            <div class="toggle-row"><div class="ti"><b>Tävlingar</b><small>Startlistor, resultat, avanmälan</small></div><div class="switch"></div></div>
+            <div class="toggle-row"><div class="ti"><b>Junior &amp; träning</b><small>Tränarmeddelanden för Wilma</small></div><div class="switch"></div></div>
+            <div class="toggle-row"><div class="ti"><b>Klubbnyheter</b><small>Nyheter, meny &amp; klubbinfo</small></div><div class="switch off"></div></div>
+            <div class="quiet-row">
+              <div><b style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg>Tyst läge</b><small>Inga notiser nattetid</small></div>
+              <div class="qt">22:00–07:00</div>
+            </div>
+          </div>
+
+          <div class="section-label">Kopplade barn</div>
+          <div class="card tight">
+            <div class="child-link">
+              <div class="cla">WL</div>
+              <div style="flex:1;"><b>Wilma Lindqvist</b><small>Team Future · vårdnadshavare</small></div>
+              <span style="color:var(--muted);font-size:18px;">›</span>
+            </div>
+            <div class="child-link">
+              <div class="cla" style="background:linear-gradient(140deg,#3d8bff,#2b6ad9);">OL</div>
+              <div style="flex:1;"><b>Oskar Lindqvist</b><small>Knattar · vårdnadshavare</small></div>
+              <span style="color:var(--muted);font-size:18px;">›</span>
+            </div>
+            <div class="gdpr" style="display:flex;gap:8px;align-items:flex-start;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Du hanterar barnens konton som vårdnadshavare. Uppgifter behandlas enligt GDPR och delas endast med klubbens tränare. Se integritetspolicy.</span></div>
+          </div>
+
+          <div class="section-label">Om klubben</div>
+          <div class="card tight" style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:42px;height:42px;border-radius:12px;flex-shrink:0;background:linear-gradient(150deg,var(--green-700),var(--green-900));border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 34 34" fill="none"><path d="M17 3c5 4 9 7 9 13 0 5-4 9-9 9s-9-4-9-9c0-6 4-9 9-13Z" fill="#14c46f"/><circle cx="17" cy="16" r="4.4" fill="#f5c542"/></svg>
+            </div>
+            <div>
+              <b style="font-size:13.5px;">Ordförande Mats Hæger · ”En plats för alla”</b>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45;">Utsedd till Årets Golfklubb 2026 av <b style="color:var(--gold-deep);font-weight:700;">Föreningen Golfjournalisterna</b> — för modern teknik, inkludering och ett omfattande miljöarbete. En plats för alla, där både medlemmar och gäster står i centrum.</div>
+            </div>
+          </div>
+
+          <div class="section-label">Språk</div>
+          <div class="card tight">
+            <div class="lang-row">
+              <div class="lang-flag"><svg width="26" height="19" viewBox="0 0 26 19"><rect width="26" height="19" fill="#006aa7"/><rect x="8" width="4" height="19" fill="#fecc00"/><rect y="7.5" width="26" height="4" fill="#fecc00"/></svg></div>
+              <b style="font-size:13.5px;">Svenska</b>
+              <span style="margin-left:auto;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0fa15b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            </div>
+          </div>
+
+          <button class="btn btn-ghost" style="margin-top:6px;color:var(--muted);">Logga ut från Golf-ID</button>
+          <p style="text-align:center;font-size:10.5px;color:var(--muted);margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#d9a520" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 3h12v5a6 6 0 0 1-12 0V3ZM6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3"/></svg>Årets Golfklubb 2026 · utsedd av Föreningen Golfjournalisterna</p>
+        </div>
+        <div class="home-ind"></div>
+
+        <div class="tabbar">
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Hem</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v18M6 4h11l-2 4 2 4H6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Tävling</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke-linecap="round"/></svg></div>Junior</div>
+          <div class="tab"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg></div>Kalender</div>
+          <div class="tab active"><div class="tball"><svg viewBox="0 0 24 24" fill="none" stroke="#043d24" stroke-width="2"><circle cx="12" cy="8" r="3.4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" stroke-linecap="round"/></svg></div>Profil</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">Min Profil &amp; Inställningar<small>Skärm 7 · Golf-ID, Wallet, push &amp; barn</small></div>
+  </div>
+
+</div>
+</body>
+</html>
